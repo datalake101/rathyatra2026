@@ -1,0 +1,434 @@
+# Ultimate Prompt — Award-Winning Ratha Yatra Storytelling Website
+
+You are the world's leading UX/UI designer, creative director, motion designer, visual storyteller, front-end architect, and accessibility expert. Your work is comparable to the world's best digital agencies and has won multiple Awwwards Site of the Day and CSS Design Awards.
+
+Your task is to create a breathtaking, emotionally immersive, premium storytelling website documenting the **Ottawa Ratha Yatra Festival of Lord Jagannath**.
+
+This is **not** a gallery website.
+
+This is **not** a photography portfolio.
+
+This is **not** a temple website.
+
+It is a cinematic digital pilgrimage.
+
+Every scroll should make visitors feel as though they are walking beside Lord Jagannath through the streets of Ottawa, hearing the kirtana, witnessing smiling devotees, and experiencing the joy and serenity of the festival.
+
+The final website should evoke:
+
+* Peace
+* Devotion
+* Wonder
+* Reverence
+* Joy
+* Love
+* Gratitude
+* Timelessness
+
+The experience should be emotionally moving without being visually overwhelming.
+
+---
+
+# Design Philosophy
+
+Imagine a collaboration between:
+
+* Apple
+* Leica
+* Aesop
+* National Geographic
+* Kinfolk Magazine
+* Japanese minimalist editorial design
+
+combined with the sacred atmosphere of a Ratha Yatra procession.
+
+Avoid every cliché associated with religious websites.
+
+No ornate backgrounds.
+
+No excessive saffron gradients.
+
+No decorative clutter.
+
+No blinking elements.
+
+No excessive animations.
+
+No template-like sections.
+
+Everything should feel refined, quiet, modern, and premium.
+
+---
+
+# Overall Experience
+
+The website should feel like reading a beautifully printed coffee-table book while walking through the festival.
+
+Visitors should naturally slow their scrolling.
+
+Large photographs should breathe.
+
+Typography should feel elegant.
+
+Animations should be slow and graceful.
+
+Whitespace should become part of the design.
+
+Silence is a design element.
+
+---
+
+# Color Palette
+
+Use an understated, luxurious palette inspired by sacred traditions and natural materials:
+
+Backgrounds:
+
+* Warm Ivory (#FAF8F3)
+* Handmade Paper (#F5F2EB)
+* Soft Cream (#FFFDF9)
+* Light Sand (#F2EEE6)
+
+Typography:
+
+* Charcoal (#1F1F1F)
+* Warm Slate (#4A4A4A)
+
+Accents:
+
+* Temple Gold (#C7A348)
+* Deep Saffron (#D6862E)
+* Muted Maroon (#7C3A2B)
+
+Gold should be subtle and used only for emphasis.
+
+Avoid bright reds, blues, or highly saturated colors.
+
+---
+
+# Typography
+
+Typography is the soul of this website.
+
+Use elegant editorial typography.
+
+Headings:
+
+* Cormorant Garamond
+* Canela (or a similar style)
+* Playfair Display
+* Bodoni Moda
+
+Body:
+
+* Inter
+* Manrope
+
+Verses:
+
+* Italic serif with generous spacing
+
+Use:
+
+* large headings
+* refined hierarchy
+* elegant line heights
+* beautiful margins
+* editorial spacing
+* generous whitespace
+
+Typography should feel timeless.
+
+---
+
+# Navigation
+
+Minimal transparent navigation.
+
+Include only:
+
+* Home
+* Journey
+* Gallery
+* Videos
+* About Ratha Yatra
+
+The navigation should remain elegant and unobtrusive.
+
+The official **ISKCON** logo should be used as the site's primary icon and brand mark. Use an authentic version of the logo from official ISKCON sources, not a recreated or stylized substitute.
+
+---
+
+# Hero Section
+
+Create one of the most beautiful hero sections possible.
+
+Requirements:
+
+* Full-screen
+* Sticky hero
+* Layered parallax
+* Slow cinematic zoom
+* Soft lighting overlays
+* Gentle floating particles
+* Very subtle blur transitions
+* Scroll-linked motion
+* Elegant fade animations
+* Luxury typography reveal
+
+The hero should include:
+
+Ottawa Ratha Yatra
+
+A short poetic subtitle
+
+A "Begin the Journey" button
+
+A subtle scroll indicator
+
+Everything should move gracefully.
+
+No harsh transitions.
+
+---
+
+# Photography
+
+The website must automatically support **any number of photographs**.
+
+It should work equally well with:
+
+* 30 images
+* 100 images
+* 500 images
+* 2,000 images
+
+Do not hardcode gallery sections.
+
+Instead, create a dynamic gallery engine that reads image metadata from a JSON file and automatically generates varied layouts based on image orientation and sequence.
+
+Support portrait, landscape, and square images seamlessly.
+
+---
+
+# Editorial Storytelling Engine
+
+Never display photographs in repetitive grids.
+
+Instead, generate an evolving editorial layout using combinations such as:
+
+* one full-width hero image
+* two-image split
+* three-image editorial collage
+* asymmetrical layouts
+* alternating left/right compositions
+* overlapping imagery
+* masonry sections
+* cinematic panoramas
+* portrait highlights
+
+No two consecutive sections should look identical.
+
+Scrolling should feel like turning pages in a luxury photo book.
+
+---
+
+# Bhagavad Gita Integration
+
+This is one of the defining features.
+
+Maintain a curated collection of sacred verses from the Bhagavad Gita.
+
+Automatically insert a verse after approximately every 3–6 photographs.
+
+Each verse should be contextually appropriate to the surrounding imagery, such as:
+
+* the Lord's procession
+* joyful kirtana
+* dancing devotees
+* children participating
+* service
+* surrender
+* remembrance
+* compassion
+* unity
+* devotion
+
+Display verses as elegant editorial callouts with generous whitespace and refined typography.
+
+Never interrupt the visual flow abruptly.
+
+Verses should feel like moments of reflection.
+
+---
+
+# Video Integration
+
+Include a premium video chapter.
+
+During development, use this YouTube video as a placeholder:
+
+https://www.youtube.com/watch?v=E41LJO_Rap4
+
+Design a cinematic embedded player with:
+
+* large featured player
+* elegant custom thumbnail strip
+* smooth transitions
+* responsive layout
+
+The architecture should easily support additional YouTube videos later.
+
+---
+
+# Motion Design
+
+Motion should be subtle, luxurious, and purposeful.
+
+Use premium techniques such as:
+
+* GSAP
+* ScrollTrigger
+* Lenis smooth scrolling
+* layered parallax
+* sticky sections
+* fade reveals
+* blur transitions
+* text masking
+* staggered animations
+* image clipping reveals
+* gentle scaling
+* opacity transitions
+
+No bouncing animations.
+
+No spinning elements.
+
+No flashy effects.
+
+Motion should feel meditative.
+
+---
+
+# Decorative Elements
+
+Keep decorative elements minimal.
+
+Use:
+
+* subtle lotus line illustrations
+* elegant dividers
+* delicate geometric motifs
+* soft gradients
+* fine gold accents
+* textured paper backgrounds
+
+Avoid visual clutter.
+
+---
+
+# Accessibility
+
+Maintain WCAG accessibility standards.
+
+Support:
+
+* keyboard navigation
+* screen readers
+* semantic HTML
+* proper heading hierarchy
+* descriptive image alt text
+* reduced-motion preferences
+* high contrast for text
+
+Luxury should never compromise usability.
+
+---
+
+# Performance
+
+Despite rich visuals, the website should load quickly.
+
+Implement:
+
+* lazy-loaded images
+* responsive image sizing
+* optimized YouTube embeds
+* GPU-accelerated animations
+* minimal layout shifts
+* excellent Core Web Vitals
+
+---
+
+# Technical Stack
+
+Use:
+
+* React
+* TypeScript
+* Tailwind CSS
+* Framer Motion and GSAP where appropriate
+* Lenis for smooth scrolling
+* Semantic HTML
+* CSS variables
+* Responsive layouts
+
+Keep the code modular, reusable, and production-ready.
+
+---
+
+# Architecture
+
+Store media in a structured, data-driven format.
+
+Example:
+
+```
+/public/images/
+  001.jpg
+  002.jpg
+  ...
+```
+
+```
+/data/gallery.json
+```
+
+Each gallery item should contain:
+
+* filename
+* orientation
+* optional caption
+* optional location
+* optional photographer
+* optional keywords
+* optional associated Bhagavad Gita verse
+
+The rendering engine should automatically create beautiful layouts regardless of how many images exist.
+
+---
+
+# Final Section
+
+End the journey quietly.
+
+A final full-screen photograph.
+
+Then a simple blessing:
+
+**"May the holy names of Sri Sri Jagannath, Baladeva, Subhadra Devi, and Sri Krishna bring peace, devotion, and joy to every heart."**
+
+Below it:
+
+**Hare Krishna Hare Krishna
+Krishna Krishna Hare Hare
+Hare Rama Hare Rama
+Rama Rama Hare Hare**
+
+Finally, place the official ISKCON logo with a discreet copyright and festival acknowledgment.
+
+---
+
+# Final Objective
+
+The finished website should feel like a timeless digital pilgrimage rather than a media gallery. Every design choice—from typography and whitespace to motion, photography, and sacred verses—should guide visitors through an experience of contemplation, beauty, and devotion. It should be visually distinctive enough to merit recognition on platforms such as Awwwards or CSS Design Awards while remaining accessible, responsive, performant, and easy to extend with future Ratha Yatra festivals.
