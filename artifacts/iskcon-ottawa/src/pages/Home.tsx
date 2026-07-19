@@ -1,130 +1,133 @@
-import { Link } from "wouter";
-import { ArrowRight, Book, Calendar, Camera, ShoppingBag, User } from "lucide-react";
+import { Link, useLocation } from "wouter";
+import { ArrowRight, Book, CalendarDays, Camera, ShoppingBag, User } from "lucide-react";
 import { useFestivals } from "@/hooks/use-data";
 import { Skeleton } from "@/components/ui/skeleton";
+import { motion } from "framer-motion";
 
 export default function Home() {
   const { data: festivals, isLoading: isFestivalsLoading } = useFestivals();
   
-  // Sort festivals by gridOrder and take the first 3 for the "upcoming" section
   const upcomingFestivals = festivals ? [...festivals].sort((a, b) => a.gridOrder - b.gridOrder).slice(0, 3) : [];
 
   return (
     <div className="w-full">
       {/* Hero Section */}
-      <section className="relative h-[70vh] min-h-[500px] w-full flex items-center justify-center overflow-hidden bg-foreground">
+      <section className="relative h-[100dvh] w-full flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img 
             src="https://images.unsplash.com/photo-1543039625-14a2946f3338?w=2000&q=80&fit=crop" 
             alt="ISKCON Temple Altar" 
-            className="w-full h-full object-cover opacity-60"
+            className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent mix-blend-multiply" />
+          <div className="absolute inset-0 bg-[rgba(10,9,6,0.7)]" />
         </div>
         
-        <div className="relative z-10 text-center px-6 max-w-4xl mx-auto flex flex-col items-center">
-          <h1 className="text-4xl md:text-6xl lg:text-7xl text-white font-medium mb-6 drop-shadow-md">
-            A sanctuary for spiritual discovery.
-          </h1>
-          <p className="text-lg md:text-xl text-white/90 max-w-2xl font-sans font-light drop-shadow-sm">
-            Dedicated to the study, practice, and dissemination of the timeless wisdom of Krishna consciousness.
+        <div className="relative z-10 flex flex-col items-center justify-center w-full px-6">
+          <img
+            src={`${import.meta.env.BASE_URL}iskcon-lotus.svg`}
+            alt="ISKCON Lotus"
+            className="h-[200px] w-auto mb-10"
+            style={{ 
+              filter: 'brightness(0) invert(1) drop-shadow(0 0 40px rgba(191,154,63,0.3))', 
+              opacity: 0.9 
+            }}
+          />
+          
+          <motion.h1 
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.4, ease: [0.76, 0, 0.24, 1], delay: 0.3 }}
+            className="font-display italic text-6xl md:text-8xl font-light text-foreground text-center mb-8 tracking-tight"
+          >
+            The Eternal Path
+          </motion.h1>
+          
+          <div className="w-16 h-[1px] bg-primary mb-8"></div>
+          
+          <p className="font-sans font-extralight text-[14px] tracking-[0.25em] uppercase text-foreground/80 text-center mb-12">
+            ISKCON Ottawa · International Society for Krishna Consciousness
           </p>
+
+          <Link href="/prabhupada" className="group relative inline-flex items-center justify-center">
+            <span className="font-sans font-light text-[13px] tracking-widest uppercase text-foreground transition-colors duration-[600ms] group-hover:text-primary pb-2">
+              Explore
+            </span>
+            <span className="absolute bottom-0 left-0 w-full h-[1px] bg-border transition-all duration-[700ms] ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:bg-primary"></span>
+            <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[1px] bg-primary transition-all duration-[700ms] ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:w-full"></span>
+          </Link>
         </div>
       </section>
 
-      {/* Main Entry Cards Grid */}
-      <section className="py-20 md:py-32 px-6 max-w-7xl mx-auto -mt-16 relative z-20">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-10">
-          
-          <EntryCard 
+      {/* Section Entry Cards (Editorial List) */}
+      <section className="w-full bg-background border-t border-border">
+        <div className="flex flex-col">
+          <EntryRow 
+            number="01"
             title="Srila Prabhupada" 
-            desc="The Founder-Acharya, his life, and his mission."
-            image="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80&fit=crop"
+            desc="The Founder-Acharya."
             href="/prabhupada"
-            icon={<User className="w-6 h-6" />}
-            colorClass="border-t-[var(--color-section-prabhupada)]"
           />
-          
-          <EntryCard 
+          <EntryRow 
+            number="02"
             title="Library" 
-            desc="A complete catalogue of essential Vedic literature."
-            image="https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=800&q=80&fit=crop"
+            desc="Vedic literature."
             href="/library"
-            icon={<Book className="w-6 h-6" />}
-            colorClass="border-t-[var(--color-section-library)]"
           />
-          
-          <EntryCard 
+          <EntryRow 
+            number="03"
             title="Festivals" 
-            desc="The Vaishnava calendar of celebrations."
-            image="https://images.unsplash.com/photo-1567531990797-efdab4d61e5a?w=800&q=80&fit=crop"
+            desc="Vaishnava calendar."
             href="/festivals"
-            icon={<Calendar className="w-6 h-6" />}
-            colorClass="border-t-[var(--color-section-festivals)]"
           />
-          
-          <EntryCard 
+          <EntryRow 
+            number="04"
             title="Gallery" 
-            desc="Photography and video from temple life."
-            image="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800&q=80&fit=crop"
+            desc="Photography & video."
             href="/gallery"
-            icon={<Camera className="w-6 h-6" />}
-            colorClass="border-t-[var(--color-section-gallery)]"
           />
-          
-          <EntryCard 
+          <EntryRow 
+            number="05"
             title="Shop" 
-            desc="Books, apparel, and devotional items."
-            image="https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=800&q=80&fit=crop"
+            desc="Devotional items."
             href="/shop"
-            icon={<ShoppingBag className="w-6 h-6" />}
-            colorClass="border-t-[var(--color-section-shop)]"
           />
-          
-          <div className="bg-card border border-border flex flex-col items-center justify-center p-8 text-center hover:bg-muted/30 transition-colors">
-            <h3 className="font-serif text-2xl mb-4">Visit Us</h3>
-            <p className="text-muted-foreground text-sm mb-6 max-w-[250px]">
-              Open daily for darshan, with special programs every Sunday afternoon.
-            </p>
-            <div className="text-sm font-medium">
-              212 Somerset St E<br/>Ottawa, ON K1N 6V4
-            </div>
-          </div>
-          
+          <EntryRow 
+            number="06"
+            title="Visit Us" 
+            desc="212 Somerset St E."
+            href="/contact"
+          />
         </div>
       </section>
 
-      {/* Upcoming Festivals Strip */}
-      <section className="bg-card border-y border-border py-16 px-6">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
-            <div>
-              <h2 className="font-serif text-3xl mb-2">This month at ISKCON</h2>
-              <p className="text-muted-foreground">Upcoming observances on the Vaishnava calendar.</p>
-            </div>
-            <Link href="/festivals" className="text-sm font-medium text-primary hover:underline underline-offset-4 flex items-center">
-              View all festivals <ArrowRight className="w-4 h-4 ml-1" />
-            </Link>
+      {/* "This Month" Festival Strip */}
+      <section className="w-full bg-card border-t border-border pt-20 pb-20">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="mb-12">
+            <span className="font-sans font-extralight text-[10px] tracking-[0.3em] uppercase text-foreground">THIS MONTH</span>
           </div>
 
           {isFestivalsLoading ? (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="flex flex-col md:flex-row w-full border-t border-b border-border/50">
               {[1, 2, 3].map(i => (
-                <div key={i} className="border border-border p-6 bg-background">
-                  <Skeleton className="h-6 w-3/4 mb-3" />
-                  <Skeleton className="h-4 w-full mb-2" />
-                  <Skeleton className="h-4 w-5/6 mb-6" />
-                  <Skeleton className="h-4 w-1/2" />
+                <div key={i} className="flex-1 p-8 md:p-12 border-b md:border-b-0 md:border-r border-border/50 last:border-0">
+                  <Skeleton className="h-8 w-2/3 mb-4" />
+                  <Skeleton className="h-4 w-1/3" />
                 </div>
               ))}
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="flex flex-col md:flex-row w-full border-t border-b border-border/50">
               {upcomingFestivals.map(festival => (
-                <Link key={festival.id} href={`/festivals/${festival.slug}`} className="group border border-border p-6 bg-background hover:border-primary/40 hover:shadow-sm transition-all flex flex-col h-full">
-                  <h3 className="font-serif text-xl mb-3 group-hover:text-primary transition-colors">{festival.name}</h3>
-                  <p className="text-sm text-foreground/80 mb-6 flex-grow">{festival.shortDescription}</p>
-                  <div className="text-xs text-muted-foreground font-medium uppercase tracking-wider border-t border-border/50 pt-4 mt-auto">
+                <Link 
+                  key={festival.id} 
+                  href={`/festivals/${festival.slug}`} 
+                  className="group flex-1 p-8 md:p-12 border-b md:border-b-0 md:border-r border-border/50 last:border-0 hover:bg-background transition-colors duration-[600ms]"
+                >
+                  <h3 className="font-display font-light text-3xl md:text-4xl mb-4 text-foreground group-hover:text-primary transition-colors duration-[600ms]">
+                    {festival.name}
+                  </h3>
+                  <div className="font-sans font-extralight text-[11px] text-muted-foreground uppercase tracking-widest">
                     {festival.lunarDateNote}
                   </div>
                 </Link>
@@ -137,25 +140,30 @@ export default function Home() {
   );
 }
 
-function EntryCard({ title, desc, image, href, icon, colorClass }: { title: string, desc: string, image: string, href: string, icon: React.ReactNode, colorClass: string }) {
+function EntryRow({ number, title, desc, href }: { number: string, title: string, desc: string, href: string }) {
   return (
-    <Link href={href} className={`group block bg-background border border-border border-t-4 ${colorClass} overflow-hidden hover:shadow-md transition-all duration-300`}>
-      <div className="relative h-48 overflow-hidden">
-        <img 
-          src={image} 
-          alt={title} 
-          className="w-full h-full object-cover filter brightness-95 group-hover:scale-105 transition-transform duration-700 ease-out"
-        />
-        <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-300" />
-      </div>
-      <div className="p-6">
-        <div className="flex items-center gap-3 mb-3">
-          <div className="text-muted-foreground group-hover:text-primary transition-colors">
-            {icon}
-          </div>
-          <h2 className="font-serif text-2xl group-hover:text-primary transition-colors">{title}</h2>
+    <Link 
+      href={href} 
+      className="group block w-full border-b border-border hover:bg-card transition-colors duration-[600ms] cursor-pointer"
+    >
+      <div className="max-w-7xl mx-auto px-6 py-10 md:py-16 flex flex-col md:flex-row items-start md:items-center justify-between">
+        
+        <div className="flex items-center gap-12 md:gap-24 w-full md:w-auto mb-4 md:mb-0">
+          <span className="font-sans font-extralight text-[12px] text-primary w-8 shrink-0">
+            {number}
+          </span>
+          <h2 className="font-display italic text-4xl md:text-5xl font-light text-foreground group-hover:text-primary transition-colors duration-[600ms]">
+            {title}
+          </h2>
         </div>
-        <p className="text-muted-foreground text-sm">{desc}</p>
+
+        <div className="flex items-center justify-between w-full md:w-auto md:gap-24 pl-20 md:pl-0">
+          <span className="font-sans font-extralight text-[13px] text-muted-foreground w-48 shrink-0 group-hover:text-foreground/80 transition-colors duration-[600ms]">
+            {desc}
+          </span>
+          <ArrowRight className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-all duration-[600ms] transform group-hover:translate-x-2" />
+        </div>
+        
       </div>
     </Link>
   );

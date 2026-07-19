@@ -2,7 +2,6 @@ import { useRoute, useLocation } from "wouter";
 import { useGallery } from "@/hooks/use-data";
 import { useState, useEffect, useMemo } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Badge } from "@/components/ui/badge";
 import { Play, Camera, Film, X, ChevronLeft, ChevronRight } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 
@@ -10,14 +9,12 @@ export default function Gallery() {
   const [location, setLocation] = useLocation();
   const { data: gallery, isLoading } = useGallery();
   
-  // Parse category from URL query string manually since wouter's useRoute doesn't parse queries
   const urlParams = new URLSearchParams(window.location.search);
   const initialCategory = urlParams.get("category") || "all";
   
   const [activeCategory, setActiveCategory] = useState(initialCategory);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
-  // Sync state with URL changes
   useEffect(() => {
     const currentParam = new URLSearchParams(window.location.search).get("category") || "all";
     if (currentParam !== activeCategory) {
@@ -50,7 +47,6 @@ export default function Gallery() {
     return gallery.filter(item => item.categorySlug === activeCategory);
   }, [gallery, activeCategory]);
 
-  // Lightbox keyboard navigation
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (lightboxIndex === null) return;
@@ -69,99 +65,101 @@ export default function Gallery() {
   }, [lightboxIndex, filteredGallery.length]);
 
   return (
-    <div className="w-full max-w-7xl mx-auto px-6 py-12 md:py-20">
-      <div className="mb-12 border-b border-border pb-12">
-        <div className="flex items-center gap-3 mb-4">
-          <div className="h-[2px] w-8 bg-[var(--color-section-gallery)]"></div>
-          <span className="text-sm font-medium uppercase tracking-widest text-muted-foreground">Media Archive</span>
+    <div className="w-full max-w-7xl mx-auto px-6 py-20 md:py-32">
+      <div className="mb-16 border-b border-border pb-16">
+        <div className="flex items-center gap-4 mb-6">
+          <div className="h-[1px] w-12 bg-primary"></div>
+          <span className="font-sans font-light text-[11px] tracking-[0.3em] uppercase text-primary">Media Archive</span>
         </div>
-        <h1 className="text-4xl md:text-5xl lg:text-6xl mb-6">Gallery</h1>
-        <p className="text-lg text-muted-foreground max-w-3xl">
+        <h1 className="font-display font-light text-5xl md:text-7xl lg:text-8xl mb-8 tracking-tight">Gallery</h1>
+        <p className="font-sans font-light text-lg text-muted-foreground max-w-3xl leading-relaxed">
           Visual glimpses into the spiritual life, festivals, and beauty of ISKCON Ottawa and beyond.
         </p>
       </div>
 
       {/* Filter Tabs */}
-      <div className="flex flex-wrap gap-2 mb-10">
+      <div className="flex flex-wrap gap-x-8 gap-y-4 mb-16 border-b border-border/50 pb-6">
         {categories.map(cat => (
           <button
             key={cat.id}
             onClick={() => setCategory(cat.id)}
-            className={`px-4 py-2 text-sm transition-colors border ${
+            className={`font-sans font-light text-[12px] tracking-[0.1em] uppercase transition-colors duration-[600ms] pb-2 relative ${
               activeCategory === cat.id 
-                ? "bg-[var(--color-section-gallery)] border-[var(--color-section-gallery)] text-white" 
-                : "bg-background border-border text-foreground hover:border-[var(--color-section-gallery)]/50"
+                ? "text-primary" 
+                : "text-muted-foreground hover:text-foreground"
             }`}
           >
             {cat.label}
+            {activeCategory === cat.id && (
+              <motion.div 
+                layoutId="activeCategory"
+                className="absolute bottom-0 left-0 w-full h-[1px] bg-primary"
+                transition={{ type: "spring", stiffness: 300, damping: 30 }}
+              />
+            )}
           </button>
         ))}
       </div>
 
       {/* Grid */}
       {isLoading ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {[1, 2, 3, 4, 5, 6, 7, 8].map(i => (
-            <Skeleton key={i} className="aspect-[4/3] w-full rounded-none" />
+            <Skeleton key={i} className="aspect-[4/3] w-full rounded-none bg-card" />
           ))}
         </div>
       ) : filteredGallery.length === 0 ? (
-        <div className="py-20 text-center border border-border border-dashed bg-card/50">
-          <Camera className="w-12 h-12 mx-auto text-muted-foreground/30 mb-4" />
-          <h3 className="font-serif text-xl mb-2">No media found</h3>
-          <p className="text-muted-foreground text-sm">No items found for this category.</p>
+        <div className="py-32 text-center border border-border bg-card/30">
+          <Camera className="w-10 h-10 mx-auto text-muted-foreground/30 mb-6" strokeWidth={1} />
+          <h3 className="font-display italic text-2xl font-light mb-3">No media found</h3>
+          <p className="font-sans font-light text-[13px] text-muted-foreground">Try selecting a different category.</p>
         </div>
       ) : (
         <motion.div 
           layout 
-          className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
         >
           <AnimatePresence mode="popLayout">
             {filteredGallery.map((item, idx) => (
               <motion.div
                 layout
-                initial={{ opacity: 0, scale: 0.9 }}
+                initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.2 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ duration: 0.4, ease: [0.76, 0, 0.24, 1] }}
                 key={item.id}
-                className="group relative aspect-[4/3] overflow-hidden bg-muted border border-border cursor-pointer"
+                className="group relative aspect-[4/3] overflow-hidden bg-card border border-border cursor-pointer hover:border-primary/50 transition-colors duration-[600ms]"
                 onClick={() => setLightboxIndex(idx)}
               >
+                <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/10 to-transparent opacity-80 z-10 mix-blend-multiply group-hover:opacity-40 transition-opacity duration-[600ms]" />
                 <img 
                   src={item.thumbnail} 
                   alt={item.alt} 
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 filter brightness-[0.95]"
+                  className="w-full h-full object-cover transition-transform duration-[1000ms] ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:scale-105 filter brightness-90 grayscale-[20%] group-hover:grayscale-0"
                   loading="lazy"
                 />
                 
-                {/* Type Badge */}
-                <div className="absolute top-3 left-3 flex gap-2">
-                  <Badge variant="secondary" className="bg-black/60 text-white hover:bg-black/60 border-none backdrop-blur-sm px-2 py-1 flex items-center gap-1.5 shadow-none">
-                    {item.type === "video" ? <Film className="w-3 h-3" /> : <Camera className="w-3 h-3" />}
-                    <span className="text-[10px] uppercase tracking-wider">{item.type}</span>
-                  </Badge>
+                <div className="absolute top-4 left-4 z-20 flex items-center gap-2">
+                  <div className="bg-background/80 backdrop-blur-md px-3 py-1.5 border border-border">
+                    {item.type === "video" ? <Film className="w-3 h-3 text-primary" strokeWidth={1} /> : <Camera className="w-3 h-3 text-foreground/50" strokeWidth={1} />}
+                  </div>
                 </div>
 
-                {/* Video Play Overlay */}
                 {item.type === "video" && (
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="w-12 h-12 rounded-full bg-white/90 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
-                      <Play className="w-5 h-5 text-black ml-1" />
+                  <div className="absolute inset-0 flex items-center justify-center z-20">
+                    <div className="w-14 h-14 border border-white/20 rounded-full flex items-center justify-center backdrop-blur-sm group-hover:border-primary transition-colors duration-[600ms]">
+                      <Play className="w-5 h-5 text-white ml-1 group-hover:text-primary transition-colors duration-[600ms]" strokeWidth={1} />
                     </div>
                   </div>
                 )}
 
-                {/* Hover Caption */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
-                  <div className="p-4 w-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                    <div className="text-[10px] text-[var(--color-section-gallery)] uppercase tracking-wider font-semibold mb-1">
-                      {item.category}
-                    </div>
-                    <p className="text-white text-sm line-clamp-2 leading-tight">
-                      {item.caption}
-                    </p>
+                <div className="absolute bottom-0 left-0 w-full p-6 z-20 transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-[600ms] ease-[cubic-bezier(0.76,0,0.24,1)]">
+                  <div className="font-sans font-light text-[9px] tracking-[0.2em] text-primary uppercase mb-2">
+                    {item.category}
                   </div>
+                  <p className="font-display italic text-xl font-light text-white leading-tight line-clamp-2">
+                    {item.caption}
+                  </p>
                 </div>
               </motion.div>
             ))}
@@ -176,52 +174,50 @@ export default function Gallery() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] bg-black/95 flex items-center justify-center"
+            transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
+            className="fixed inset-0 z-[100] bg-background/95 backdrop-blur-xl flex items-center justify-center"
             onClick={() => setLightboxIndex(null)}
           >
-            {/* Top Bar */}
-            <div className="absolute top-0 left-0 right-0 p-4 flex justify-between items-center z-10 bg-gradient-to-b from-black/80 to-transparent">
-              <div className="text-white/60 text-sm font-medium tracking-widest uppercase">
+            <div className="absolute top-10 left-10 z-50">
+              <span className="font-sans font-light text-[10px] tracking-[0.3em] uppercase text-primary border border-primary/30 px-4 py-2">
                 {filteredGallery[lightboxIndex].category}
-              </div>
-              <button 
-                onClick={(e) => { e.stopPropagation(); setLightboxIndex(null); }}
-                className="text-white/60 hover:text-white p-2 transition-colors"
-                aria-label="Close"
-              >
-                <X className="w-6 h-6" />
-              </button>
+              </span>
             </div>
             
-            {/* Navigation Arrows */}
             <button 
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-white/50 hover:text-white p-4 z-10"
+              onClick={(e) => { e.stopPropagation(); setLightboxIndex(null); }}
+              className="absolute top-10 right-10 z-50 text-foreground/50 hover:text-primary p-2 transition-colors duration-[600ms]"
+            >
+              <span className="font-sans font-light text-[10px] tracking-[0.3em] uppercase">Close</span>
+            </button>
+            
+            <button 
+              className="absolute left-10 top-1/2 -translate-y-1/2 z-50 text-foreground/30 hover:text-primary transition-colors duration-[600ms] p-4"
               onClick={(e) => {
                 e.stopPropagation();
                 setLightboxIndex(prev => prev !== null && prev > 0 ? prev - 1 : filteredGallery.length - 1);
               }}
             >
-              <ChevronLeft className="w-8 h-8" />
+              <ChevronLeft className="w-10 h-10" strokeWidth={1} />
             </button>
             
             <button 
-              className="absolute right-4 top-1/2 -translate-y-1/2 text-white/50 hover:text-white p-4 z-10"
+              className="absolute right-10 top-1/2 -translate-y-1/2 z-50 text-foreground/30 hover:text-primary transition-colors duration-[600ms] p-4"
               onClick={(e) => {
                 e.stopPropagation();
                 setLightboxIndex(prev => prev !== null && prev < filteredGallery.length - 1 ? prev + 1 : 0);
               }}
             >
-              <ChevronRight className="w-8 h-8" />
+              <ChevronRight className="w-10 h-10" strokeWidth={1} />
             </button>
             
-            {/* Content */}
             <div 
-              className="w-full max-w-6xl h-full flex flex-col items-center justify-center p-12 md:p-24"
+              className="w-full max-w-7xl h-full flex flex-col items-center justify-center p-20"
               onClick={e => e.stopPropagation()}
             >
-              <div className="relative w-full h-full flex flex-col items-center justify-center">
+              <div className="relative w-full h-[70vh] flex items-center justify-center mb-10">
                 {filteredGallery[lightboxIndex].type === "video" ? (
-                  <div className="w-full aspect-video shadow-2xl">
+                  <div className="w-full max-w-5xl aspect-video border border-border shadow-2xl">
                     <iframe 
                       src={`${filteredGallery[lightboxIndex].source}?autoplay=1`} 
                       className="w-full h-full border-0"
@@ -233,14 +229,14 @@ export default function Gallery() {
                   <img 
                     src={filteredGallery[lightboxIndex].source} 
                     alt={filteredGallery[lightboxIndex].alt} 
-                    className="max-w-full max-h-[70vh] object-contain shadow-2xl"
+                    className="max-w-full max-h-full object-contain shadow-2xl border border-border p-3 bg-card"
                   />
                 )}
-                <div className="mt-8 text-center max-w-2xl">
-                  <p className="text-white/90 text-lg font-serif">{filteredGallery[lightboxIndex].caption}</p>
-                  <div className="text-white/40 text-xs mt-3 font-medium tracking-widest uppercase">
-                    {lightboxIndex + 1} / {filteredGallery.length}
-                  </div>
+              </div>
+              <div className="text-center max-w-3xl mx-auto">
+                <p className="font-display italic text-3xl font-light text-foreground mb-4">{filteredGallery[lightboxIndex].caption}</p>
+                <div className="font-sans font-light text-[11px] tracking-[0.3em] uppercase text-foreground/40 mt-6">
+                  {lightboxIndex + 1} <span className="mx-2 text-border">/</span> {filteredGallery.length}
                 </div>
               </div>
             </div>
