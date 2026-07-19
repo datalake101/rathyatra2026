@@ -1,0 +1,134 @@
+[
+  {
+    "id": "srila-prabhupada",
+    "name": "Srila Prabhupada",
+    "fullName": "A.C. Bhaktivedanta Swami Prabhupada",
+    "role": "Founder-Acharya of ISKCON",
+    "region": "Global",
+    "joinedYear": null,
+    "shortBio": "Born Abhay Charan De on September 1, 1896, in Calcutta. He met his spiritual master, Srila Bhaktisiddhanta Saraswati Thakura, in 1922 and received the mission to spread Krishna consciousness in the English-speaking world. He arrived in New York in 1965 at the age of 69 and founded ISKCON in 1966. Over the next eleven years he circled the globe fourteen times, established 108 temples, and wrote over 70 volumes of Vedic literature.",
+    "photo": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&facepad=2&faces=1",
+    "category": "founder"
+  },
+  {
+    "id": "tamal-krishna",
+    "name": "Tamal Krishna Goswami",
+    "fullName": "Tamal Krishna Goswami",
+    "role": "GBC Secretary, Scholar",
+    "region": "North America / India",
+    "joinedYear": 1968,
+    "shortBio": "One of Prabhupada's most trusted and senior disciples, Tamal Krishna Goswami served in many key leadership roles — including as GBC Secretary and personal secretary to Srila Prabhupada. He later became a scholar at Harvard Divinity School and SMU Perkins School of Theology, writing extensively on Vaishnava theology and Prabhupada's legacy.",
+    "photo": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=400&fit=crop&facepad=2&faces=1",
+    "category": "senior-disciple"
+  },
+  {
+    "id": "jayapataka-swami",
+    "name": "Jayapataka Swami",
+    "fullName": "Jayapataka Swami",
+    "role": "GBC, ISKCON Mayapur Director",
+    "region": "India (West Bengal)",
+    "joinedYear": 1968,
+    "shortBio": "A central figure in the development of ISKCON's spiritual headquarters at Mayapur, West Bengal. Jayapataka Swami has initiated tens of thousands of disciples worldwide and is one of the most senior GBC members still active in ISKCON leadership.",
+    "photo": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop&facepad=2&faces=1",
+    "category": "senior-disciple"
+  },
+  {
+    "id": "satsvarupa-dasa-goswami",
+    "name": "Satsvarupa dasa Goswami",
+    "fullName": "Satsvarupa dasa Goswami",
+    "role": "Author, Biographer",
+    "region": "North America",
+    "joinedYear": 1966,
+    "shortBio": "One of Prabhupada's earliest American disciples and the author of the definitive six-volume biography, Prabhupada-lilamrta. He has also written hundreds of volumes of his own spiritual diaries, letters, poetry, and philosophy, and is widely regarded as one of the most prolific Vaishnava authors in the Western world.",
+    "photo": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&h=400&fit=crop&facepad=2&faces=1",
+    "category": "senior-disciple"
+  },
+  {
+    "id": "radhanatha-swami",
+    "name": "Radhanatha Swami",
+    "fullName": "Radhanatha Swami",
+    "role": "Spiritual Leader, Author",
+    "region": "India (Mumbai) / Global",
+    "joinedYear": 1973,
+    "shortBio": "Best known in the broader public for his autobiography The Journey Home, Radhanatha Swami oversees the Radha-Gopinath temple community in Mumbai and has trained a generation of devotees in the culture of pure devotion and community service. His kirtan is deeply moving and his teachings draw large audiences around the world.",
+    "photo": "https://images.unsplash.com/photo-1491528323818-fdd1faba62cc?w=400&h=400&fit=crop&facepad=2&faces=1",
+    "category": "senior-disciple"
+  },
+  {
+    "id": "sivarama-swami",
+    "name": "Sivarama Swami",
+    "fullName": "Sivarama Swami",
+    "role": "GBC, Author, Farm Community Leader",
+    "region": "Hungary / Central Europe",
+    "joinedYear": 1972,
+    "shortBio": "A senior sannyasi and GBC member responsible for Central and Eastern Europe, Sivarama Swami oversees New Vraja Dhama, a thriving Vaishnava farm community in Hungary. He is a prolific author, a deeply studied theologian, and a practitioner of the highest standards of Vaishnava conduct.",
+    "photo": "https://images.unsplash.com/photo-1463453091185-61582044d556?w=400&h=400&fit=crop&facepad=2&faces=1",
+    "category": "senior-disciple"
+  },
+  {
+    "id": "mukunda-goswami",
+    "name": "Mukunda Goswami",
+    "fullName": "Mukunda Goswami",
+    "role": "Media and Communications Pioneer",
+    "region": "Global",
+    "joinedYear": 1967,
+    "shortBio": "One of the earliest American disciples of Srila Prabhupada, Mukunda Goswami played a major role in ISKCON's public relations in the 1960s and '70s, including facilitating the Hare Krishna relationship with the Beatles. He organized early Ratha Yatra festivals in the West and helped establish ISKCON's first temple in London.",
+    "photo": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&h=400&fit=crop&facepad=2&faces=1",
+    "category": "senior-disciple"
+  },
+  {
+    "id": "bhakti-charu-swami",
+    "name": "Bhakti Charu Swami",
+    "fullName": "Bhakti Charu Swami",
+    "role": "GBC, Filmmaker, Preacher",
+    "region": "India (Gujarat) / Global",
+    "joinedYear": 1974,
+    "shortBio": "A prolific preacher and filmmaker who produced the celebrated Bengali-language television series on Srila Prabhupada's life. Bhakti Charu Swami served Prabhupada personally in his final months and later developed a large preaching mission in Gujarat, India, and around the world. He passed from this world in 2020.",
+    "photo": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&facepad=2&faces=1",
+    "category": "senior-disciple"
+  },
+  {
+    "id": "bhakti-vikasa-swami",
+    "name": "Bhakti Vikasa Swami",
+    "fullName": "Bhakti Vikasa Swami",
+    "role": "Author, Preacher",
+    "region": "India (Surat)",
+    "joinedYear": 1975,
+    "shortBio": "A widely read author of over a dozen books on Vaishnava philosophy, biography, and practice, Bhakti Vikasa Swami is known for his direct, uncompromising presentation of siddhanta and his extensive preaching in India and around the world.",
+    "photo": "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=400&h=400&fit=crop&facepad=2&faces=1",
+    "category": "senior-disciple"
+  },
+  {
+    "id": "jayadvaita-swami",
+    "name": "Jayadvaita Swami",
+    "fullName": "Jayadvaita Swami",
+    "role": "Editor, Author, Preacher",
+    "region": "Global",
+    "joinedYear": 1966,
+    "shortBio": "One of Prabhupada's earliest disciples, Jayadvaita Swami served for decades as the chief editor of the Bhagavad-gita As It Is and the Srimad-Bhagavatam, ensuring textual fidelity to Prabhupada's original translations. He is also known for his clear and sometimes sharp philosophical presentations.",
+    "photo": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=400&fit=crop&facepad=2&faces=1",
+    "category": "senior-disciple"
+  },
+  {
+    "id": "mahanidhi-swami",
+    "name": "Mahanidhi Swami",
+    "fullName": "Mahanidhi Swami",
+    "role": "Author, Scholar of Vraja",
+    "region": "India (Vrindavana)",
+    "joinedYear": 1978,
+    "shortBio": "A resident of Vrindavana and prolific author of books on the holy dhama, raga-marga (spontaneous devotion), and the Vraja Vilasa stava literature. His works are treasured by devotees who aspire for a deep connection with Radha-Krishna's eternal realm.",
+    "photo": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop&facepad=2&faces=1",
+    "category": "senior-disciple"
+  },
+  {
+    "id": "danavir-goswami",
+    "name": "Danavir Goswami",
+    "fullName": "Danavir Goswami",
+    "role": "GBC, Educator",
+    "region": "North America",
+    "joinedYear": 1970,
+    "shortBio": "Founder of Rupanuga Vedic College in Kansas City, Danavir Goswami has dedicated his service to raising the standard of Vedic education within ISKCON and preserving Prabhupada's original teachings in an accessible academic format.",
+    "photo": "https://images.unsplash.com/photo-1463453091185-61582044d556?w=400&h=400&fit=crop&facepad=2&faces=1",
+    "category": "senior-disciple"
+  }
+]

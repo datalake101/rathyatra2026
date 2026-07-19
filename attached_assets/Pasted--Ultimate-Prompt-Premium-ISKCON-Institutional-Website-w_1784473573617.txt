@@ -1,0 +1,231 @@
+# Ultimate Prompt — Premium ISKCON Institutional Website with Symmetric Mega-Menu Navigation
+
+You are the world's leading UX/UI designer, information architect, and front-end engineer, known for turning large, content-heavy institutions into calm, navigable, premium digital experiences.
+
+Your task is to design and build a **premium, editorial, institutional website for ISKCON** — a hub covering Srila Prabhupada, the ISKCON book library, the festival calendar, a photo/video gallery, and a shop — organized around **wide, symmetric mega-menus** rather than deep nested navigation.
+
+This is **not** a single-scroll storytelling site. It is a structured, multi-page institutional site whose primary job is to help a visitor — a new seeker, a longtime devotee, or a researcher — find the right book, festival, photograph, or teaching in two clicks or fewer.
+
+---
+
+# Design Philosophy
+
+Think: a museum's digital catalogue crossed with a quiet, well-typeset library. The same restraint and craft as a premium editorial site — Aesop, Kinfolk, a well-designed university press — but organized like a reference work, not a photo essay.
+
+Avoid:
+
+* cluttered dropdown lists with 20 cramped links
+* generic corporate mega-menu templates (icon + label + one-line blurb repeated identically 30 times)
+* saffron gradients, ornate borders, blinking or bouncing UI
+* menu panels that feel like a spreadsheet dumped into HTML
+
+Aim for:
+
+* **symmetry as a design principle**, not just a grid utility — every mega-menu panel should feel deliberately composed, with equal visual weight given to each column/cell
+* generous whitespace inside menu panels; a mega-menu should still feel calm when open, not overwhelming
+* one quiet accent color per section (see palette) used consistently so a visitor always knows which part of the site they're in
+
+---
+
+# Color Palette
+
+Reuse the same restrained, sacred-but-modern palette across every mega-menu and page, so the whole site reads as one system:
+
+**Backgrounds:** Warm Ivory `#FAF8F3` · Handmade Paper `#F5F2EB` · Soft Cream `#FFFDF9` · Light Sand `#F2EEE6`
+
+**Typography:** Charcoal `#1F1F1F` · Warm Slate `#4A4A4A`
+
+**Accents:** Temple Gold `#C7A348` · Deep Saffron `#D6862E` · Muted Maroon `#7C3A2B`
+
+Optional section-tint (used only as a 4–8px top border or a small eyebrow color inside that section's mega-menu, never as a full background):
+
+* Prabhupada → Muted Maroon
+* Library → Warm Slate
+* Festivals → Deep Saffron
+* Gallery → Temple Gold
+* Shop → Charcoal (kept neutral; this is a commerce area, not devotional content)
+
+---
+
+# Typography
+
+* **Headings:** Playfair Display or Cormorant Garamond — used in mega-menu column headers and page titles only, never for body-density lists
+* **Body / menu items:** Inter or Manrope — menu item labels must be highly legible at small sizes, so keep body faces here, not display serifs
+* **Captions / metadata** (dates, book lengths, festival lunar-date disclaimers): Inter, smaller size, Warm Slate
+
+---
+
+# Navigation & Mega-Menu System
+
+## Top-level navigation
+
+```
+Home     Prabhupada     Library     Festivals     Gallery     Shop
+```
+
+Six items only. Every item except Home opens a mega-menu on hover (desktop) or tap (mobile/touch) — never on page-load, never sticky-open.
+
+## Mega-menu design principles (apply to all five menus below)
+
+* **Full-width panel**, anchored under the nav bar, appearing as one continuous surface — not five different floating boxes
+* **Symmetric grid**: choose a column count that divides the item count evenly for that menu (3×3 for Prabhupada, 3×4 or 4×3 for Festivals, etc.) — never leave a ragged last row with 1–2 orphaned items
+* Each cell is identical in structure: a small icon or thumbnail, a short label, and (where useful) one line of supporting text — never mix cells that have images with cells that don't in the same panel
+* **Motion**: panel fades and rises in over ~200–280ms, no bounce, no slide-from-side; closes the same way on mouse-leave or Escape
+* **One panel open at a time** — opening a new menu instantly closes the previous one, no overlap
+* A slim **"View all →"** link anchors the bottom-right of every panel, leading to that section's full index page
+
+## Accessibility requirements for the mega-menus specifically
+
+* Each top-level trigger is a `<button>` with `aria-expanded` and `aria-controls` pointing to its panel's `id`
+* Panels use `role="region"` with an `aria-label` naming the section (e.g. "Prabhupada menu")
+* Full keyboard support: `Tab`/`Shift+Tab` moves through items in reading order, `Escape` closes the open panel and returns focus to its trigger, arrow keys move between cells in the same row/column
+* On touch devices, tapping a top-level item opens the panel as an in-place accordion rather than a hover flyout — no hover-only interaction anywhere on the site
+
+---
+
+## 1. Prabhupada Mega-Menu — 3×3 symmetric grid (9 items)
+
+| | | |
+|---|---|---|
+| **His Life** — birth to Bhaktivedanta Swami's departure, in nine chapters | **His Mission** — why he crossed the ocean at 69 to start ISKCON | **His Books** — the Bhaktivedanta literary legacy, browsable by title |
+| **His Disciples** — the first generation who carried the movement forward | **His Travels** — fourteen world tours mapped year by year | **Guru-Parampara** — the disciplic line he belongs to and continues |
+| **Teachings & Quotes** — searchable short teachings, organized by theme | **Audio & Video Archive** — original recorded classes, lectures, kirtans | **Letters & Correspondence** — his personal letters to disciples worldwide |
+
+Each cell links to its own page with a curated index (e.g. "His Disciples" opens a symmetric card grid of early disciples, not a huge unstructured list).
+
+---
+
+## 2. Festivals Mega-Menu — 3×4 symmetric grid (12 major festivals)
+
+| | | |
+|---|---|---|
+| **Gaura Purnima** — Sri Chaitanya Mahaprabhu's appearance | **Sri Krishna Janmashtami** — Lord Krishna's appearance day | **Ratha Yatra** — the Festival of Chariots |
+| **Radhastami** — Srimati Radharani's appearance | **Govardhan Puja** — honoring Govardhan Hill | **Diwali / Dipavali** — festival of lights |
+| **Nrisimha Chaturdashi** — Lord Nrisimhadeva's appearance | **Rama Navami** — Lord Ramachandra's appearance | **Vyasa-Puja** — the spiritual master's appearance day |
+| **Jhulan Yatra** — the Swing Festival | **Snana Yatra** — the Deities' bathing ceremony | **Panihati Chida-Dahi Utsav** — the flat-rice-and-yogurt festival |
+
+Every cell shows a one-line description only — no dates in the menu itself, since most of these follow the lunar calendar and shift year to year. Each festival's own page carries an accurate, region-specific date lookup (see Data Architecture) with a clear note that dates vary by location and calendar.
+
+---
+
+## 3. Library Mega-Menu — four symmetric columns
+
+Unlike the two menus above, the book list benefits from grouped columns rather than a flat 3×3, since ISKCON's core literature naturally falls into a few families. Keep all four columns the same length (aim for 4–5 titles each) so the panel stays visually even.
+
+**Column 1 — Core Scriptures**
+Bhagavad-gita As It Is · Srimad-Bhagavatam (multi-volume) · Sri Chaitanya-charitamrita · Sri Isopanisad
+
+**Column 2 — Practical Philosophy**
+The Nectar of Devotion · The Nectar of Instruction · Raja-Vidya: The King of Knowledge · Perfect Questions, Perfect Answers
+
+**Column 3 — Life & Story**
+Krishna, the Supreme Personality of Godhead (Krishna Book) · Teachings of Lord Caitanya · Easy Journey to Other Planets · The Science of Self-Realization
+
+**Column 4 — Study & Reflection**
+Beyond Birth and Death · Elevation to Krishna Consciousness · The Path of Perfection · Prabhupada-lilamrta (biography, by Satsvarupa dasa Goswami)
+
+Bottom of the panel: a single **"Browse the full library →"** link to a filterable library index page (by author, subject, and reading level).
+
+---
+
+## 4. Gallery Mega-Menu — 2×3 symmetric grid (6 categories)
+
+| | | |
+|---|---|---|
+| **Festival Photography** — Ratha Yatra, Janmashtami, and more, by year | **Deity Darshan** — the Deities as dressed and decorated day to day | **Devotee Life & Kirtan** — communities, chanting, everyday devotion |
+| **Temple Architecture** — ISKCON temples around the world | **Video Highlights** — short-form festival and kirtan video | **Behind the Scenes** — festival preparation, cooking, decoration |
+
+Each cell opens a **card-based index page** (not another nested menu) — see Gallery Page below for the card format.
+
+---
+
+## 5. Shop Mega-Menu — 2×3 symmetric grid (kept simple; commerce, not devotional content)
+
+Books · Deity Paraphernalia (outfits, ornaments, altar items) · Japa & Meditation (beads, bags, cards) · Prasadam & Incense · Apparel · Music & Audio (kirtan albums, chanting guides)
+
+---
+
+# Home Page
+
+* Full-width hero: a single, quiet photograph (temple, deity, or festival moment) with a short mission statement overlay, not a slideshow
+* Below the fold: six symmetric entry cards, one per top-level nav item, each with a representative photograph and a one-line description — the homepage is a map of the mega-menus, not a duplicate of them
+* A "This month at ISKCON" strip: the next 1–3 upcoming festivals pulled live from `festivals.json`, so the homepage always feels current without manual edits
+
+---
+
+# Library Page (linked from "Browse the full library →")
+
+* Filterable, data-driven grid of all books (see `books.json` schema below)
+* Filters: author/category (Prabhupada's original works vs. disciple commentary), subject, and format (physical book / audiobook / free PDF)
+* Each book card: cover image, title, one-line description, and a "Read a sample" or "View" action — no fake pricing unless the Shop is actually wired to real inventory
+
+---
+
+# Festivals Page (linked from each mega-menu cell, and from "View all →")
+
+* Each of the 12 festivals gets its own page: history and significance, how it's observed at ISKCON centers, and a photo strip pulling from the Gallery data tagged with that festival's slug
+* A yearly calendar view lists all 12 with their (lunar-calendar-dependent) dates for the current year, sourced from `festivals.json`, with a visible note that exact dates vary by location
+
+---
+
+# Gallery Page
+
+* Card-based, masonry-aware grid — not the free-flowing editorial storytelling layout from a single-festival microsite; this is a browsable *reference* gallery, so consistency matters more than surprise
+* Each card: thumbnail, a small type badge (Photo / Video), category tag, and festival tag if applicable
+* Cards for videos show a play icon overlay and open a lightbox with a click-to-load embed (never autoplay)
+* Infinite scroll or paginated load — either is fine, but must lazy-load images regardless of choice
+
+---
+
+# Motion Design
+
+* Mega-menu panels: fade + 8–12px rise, ~240ms, no bounce
+* Page transitions: simple crossfade, no dramatic wipes — this is a reference site, not a cinematic one
+* Respect `prefers-reduced-motion` everywhere: menus should still open/close instantly and correctly, just without the fade/rise
+
+---
+
+# Accessibility
+
+* Full keyboard operability of every mega-menu (see requirements above)
+* Skip-to-content link
+* Semantic landmarks and heading hierarchy on every page (this site will have far more pages than a single-festival microsite, so consistent heading structure matters for screen-reader navigation)
+* Alt text required on every book cover, festival photo, and gallery item
+* Color contrast checked against the ivory/cream backgrounds — Warm Slate and Charcoal pass on all backgrounds in this palette; Temple Gold text should never be used for body copy, only accents and short labels
+
+---
+
+# Performance
+
+* Six mega-menus, a library of potentially hundreds of books, and a gallery of potentially thousands of images: none of this should ship as one giant client-side bundle
+* Mega-menu content (labels, icons, links) can be static/inlined since it doesn't change often; the Library and Gallery index pages should be paginated or virtualized, not rendered as one giant DOM tree
+* Lazy-load all images below the fold; preload only the hero image and the currently-open mega-menu's assets
+
+---
+
+# Technical Stack (consistent with the earlier Ratha Yatra microsite, for shared components)
+
+* **Astro** — static-first, islands architecture; most of this site (menus, book pages, festival pages) is content that changes rarely and benefits from shipping close to zero JS
+* **Svelte** for the interactive pieces: the mega-menu controller (one shared island handling all five menus' open/close/keyboard logic), the gallery lightbox, and any library filter UI
+* **pnpm**, **TypeScript**, **Tailwind CSS v4** — same as before
+* **Astro Content Collections** with Zod schemas for `books.json`, `festivals.json`, `gallery.json`, and `disciples.json` — this site has more structured data types than the microsite did, so schema validation matters more here
+* GSAP is optional here — the motion needs (menu fade/rise, page crossfade) are simple enough for CSS transitions or Svelte's built-in transition directives; only reach for GSAP if a specific interaction (e.g. an animated festival calendar) needs scroll-linked choreography
+
+---
+
+# Data Architecture
+
+```
+/data/books.json       — { id, title, author, category, coverImage, description, format[], slug }
+/data/festivals.json   — { id, name, slug, category, shortDescription, longDescription, heroImage, lunarDateNote }
+/data/gallery.json     — { id, type: "photo"|"video", category, festivalSlug?, thumbnail, source, caption }
+/data/disciples.json   — { id, name, region, joinedYear, shortBio, photo }
+```
+
+Every mega-menu, index page, and card grid reads from these files — adding a 13th festival or a 300th book should never require touching component code, only the relevant JSON.
+
+---
+
+# Final Objective
+
+The finished site should feel like the calm, well-organized reference desk of a serious institution: a visitor who wants Srila Prabhupada's biography, this year's Ratha Yatra date, a specific book, or a festival photograph should always find it within the mega-menu in a couple of clicks, never a scavenger hunt. Symmetry, restraint, and consistent structure across all five menus are what make the site feel premium — not decoration, but the visible evidence of careful information architecture.

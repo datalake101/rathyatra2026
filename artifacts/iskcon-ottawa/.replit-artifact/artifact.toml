@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/iskcon-ottawa/"
+title = "ISKCON Ottawa — Institutional Website"
+version = "1.0.0"
+id = "artifacts/iskcon-ottawa"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/iskcon-ottawa/" ]
+localPort = 21072
+
+[services.development]
+run = "pnpm --filter @workspace/iskcon-ottawa run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/iskcon-ottawa", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/iskcon-ottawa/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21072"
+BASE_PATH = "/iskcon-ottawa/"

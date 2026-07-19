@@ -1,0 +1,134 @@
+[
+  {
+    "id": "gaura-purnima",
+    "name": "Gaura Purnima",
+    "slug": "gaura-purnima",
+    "shortDescription": "Sri Chaitanya Mahaprabhu's appearance day — the golden avatara who taught the yuga-dharma of congregational chanting.",
+    "longDescription": "Gaura Purnima celebrates the appearance of Sri Chaitanya Mahaprabhu, born on the full moon of the month of Phalguna in 1486 CE in Navadvipa, West Bengal. Known as the 'golden avatara,' He inaugurated the sankirtana movement — the congregational chanting of the holy names of the Lord — as the primary spiritual practice for this age. Devotees observe this day with all-night kirtana, reading from the Chaitanya-charitamrita, and a grand feast. It is considered one of the most auspicious days in the Vaishnava calendar.",
+    "heroImage": "https://images.unsplash.com/photo-1544085701-4d1f5b8b5c5e?w=1600&h=900&fit=crop",
+    "lunarDateNote": "Full moon of Phalguna (February–March). Exact date varies by location and year.",
+    "howObserved": "All-night kirtana, fasting until noon, reading from Chaitanya-charitamrita, abhisheka of Lord Chaitanya's deity, and a grand feast.",
+    "gridOrder": 1
+  },
+  {
+    "id": "janmashtami",
+    "name": "Sri Krishna Janmashtami",
+    "slug": "janmashtami",
+    "shortDescription": "Lord Krishna's appearance day — the most joyous celebration in the Vaishnava year, marked by midnight worship and kirtan.",
+    "longDescription": "Sri Krishna Janmashtami marks the appearance of Lord Krishna, the Supreme Personality of Godhead, in the prison cell of Kamsa in Mathura over five thousand years ago. Devotees fast throughout the day and celebrate the midnight hour — the exact time of Krishna's birth — with an elaborate abhisheka ceremony, kirtana, drama, and a sumptuous feast of one hundred preparations. ISKCON temples worldwide host this festival, drawing thousands of visitors. The atmosphere of joy, anticipation, and devotion is unlike any other day in the spiritual calendar.",
+    "heroImage": "https://images.unsplash.com/photo-1567531990797-efdab4d61e5a?w=1600&h=900&fit=crop",
+    "lunarDateNote": "Eighth day (ashtami) of the dark half of Bhadrapada (July–August). Exact date varies by location and year.",
+    "howObserved": "Daylong fast, midnight abhisheka, kirtana, dramatic presentations, distribution of prasadam at midnight.",
+    "gridOrder": 2
+  },
+  {
+    "id": "ratha-yatra",
+    "name": "Ratha Yatra",
+    "slug": "ratha-yatra",
+    "shortDescription": "The Festival of Chariots — Lord Jagannath rides through the streets, freely giving his mercy to all who see him.",
+    "longDescription": "Ratha Yatra — the Festival of the Chariots — is one of the most ancient and grand festivals in all of India, celebrated for thousands of years in Puri, Odisha, and now in cities around the world. Lord Jagannath (Krishna as the Lord of the Universe), along with His brother Balarama and sister Subhadra, is placed on an enormous chariot and pulled through the streets by thousands of devotees. Anyone who sees the Lord on this day — regardless of their background, caste, or religion — is said to receive special spiritual benefit. ISKCON, inspired by Srila Prabhupada who brought Ratha Yatra to the Western world in 1967, now holds festivals in hundreds of cities.",
+    "heroImage": "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=1600&h=900&fit=crop",
+    "lunarDateNote": "Second day (dvitiya) of the bright half of Ashadha (June–July). Exact date varies by location and year.",
+    "howObserved": "Chariot procession through city streets, kirtana, free distribution of prasadam (sanctified food), cultural programs.",
+    "gridOrder": 3
+  },
+  {
+    "id": "radhastami",
+    "name": "Radhastami",
+    "slug": "radhastami",
+    "shortDescription": "Srimati Radharani's appearance day — the most beloved festival for devotees in the mood of devotional service.",
+    "longDescription": "Radhastami celebrates the appearance of Srimati Radharani, the eternal consort of Lord Krishna and the personification of the highest devotional love. She is the queen of Vrindavana, and devotees who aspire for the highest form of bhakti hold Her appearance day even more dear than Krishna's own. The day is marked by elaborate decoration of the Deity, flowers, poetry readings from the Radha-rasa-sudha-nidhi, kirtana in the mood of Vrindavana, and — because Radharani is so merciful — the mood of the festival is tender, intimate, and deeply heartfelt.",
+    "heroImage": "https://images.unsplash.com/photo-1543039625-14a2946f3338?w=1600&h=900&fit=crop",
+    "lunarDateNote": "Eighth day (ashtami) of the bright half of Bhadrapada (August–September). Exact date varies by location and year.",
+    "howObserved": "Elaborate decoration of Radha's deity, flower offerings, poetry and song, fasting, and an evening feast.",
+    "gridOrder": 4
+  },
+  {
+    "id": "govardhan-puja",
+    "name": "Govardhan Puja",
+    "slug": "govardhan-puja",
+    "shortDescription": "Honoring Govardhan Hill — the day Krishna lifted the hill to protect the residents of Vrindavana from Indra's pride.",
+    "longDescription": "Govardhan Puja commemorates the day Lord Krishna lifted Govardhan Hill with His little finger to shelter the residents of Vrindavana from the devastating rain sent by the proud King of heaven, Indra. Rather than performing a grand Vedic sacrifice to Indra, Krishna convinced the cowherd community to honor the hill that gave them everything — grass, water, and shelter. This act of devotional worship of the Lord's very land became a model for how bhaktas relate to the world around them. In ISKCON temples, an enormous mound of food — representing Govardhan Hill — is prepared and then distributed to all who attend.",
+    "heroImage": "https://images.unsplash.com/photo-1511688878353-3a2f5be94cd7?w=1600&h=900&fit=crop",
+    "lunarDateNote": "Day after Diwali (Kartika bright first; October–November). Exact date varies by location and year.",
+    "howObserved": "Construction of a Govardhan hill from food, circumambulation, worship, and large-scale prasadam distribution.",
+    "gridOrder": 5
+  },
+  {
+    "id": "diwali",
+    "name": "Diwali / Dipavali",
+    "slug": "diwali",
+    "shortDescription": "The festival of lights — for Vaishnavas, celebrated as the day Lakshmi-Devi is honored in her connection to Vrindavana.",
+    "longDescription": "For Vaishnavas, Diwali — the festival of lights — carries specific spiritual meaning: it is the day associated with the depth of the month of Kartika, when Krishna disappeared into Vrindavana with the gopis. Lamps are lit at dusk, prasadam is distributed, and devotees reflect on the sweetness of Krishna's pastimes. While the broader Hindu celebration of Diwali includes Lakshmi Puja and fireworks, ISKCON's observance centers on the Vaishnava significance: the illumination of devotion in the darkness of the material world.",
+    "heroImage": "https://images.unsplash.com/photo-1605020420620-20c943cc4669?w=1600&h=900&fit=crop",
+    "lunarDateNote": "New moon of Kartika (October–November). Exact date varies by location and year.",
+    "howObserved": "Lighting of lamps at dusk, Lakshmi Puja, prasadam distribution, and reflection on Kartika's devotional mood.",
+    "gridOrder": 6
+  },
+  {
+    "id": "nrisimha-chaturdashi",
+    "name": "Nrisimha Chaturdashi",
+    "slug": "nrisimha-chaturdashi",
+    "shortDescription": "Lord Nrisimhadeva's appearance day — the half-man, half-lion who appeared to protect His devotee Prahlada Maharaja.",
+    "longDescription": "Nrisimha Chaturdashi celebrates the dramatic and awe-inspiring appearance of Lord Nrisimhadeva — the half-man, half-lion avatara of Vishnu — who appeared at twilight from within a pillar to protect His five-year-old devotee Prahlada Maharaja from the demoniac king Hiranyakashipu. The story of Prahlada, who maintained unwavering devotion despite extreme persecution, is one of the most powerful narratives in Vedic literature. Devotees fast, sing the Nrisimha prayers, and honor the Lord who is equally fierce toward the enemies of His devotees and tender with those who take shelter of Him.",
+    "heroImage": "https://images.unsplash.com/photo-1591696205602-2f950c417cb9?w=1600&h=900&fit=crop",
+    "lunarDateNote": "Fourteenth day (chaturdashi) of the bright half of Vaishakha (April–May). Exact date varies by location and year.",
+    "howObserved": "Fasting, recitation of Nrisimha prayers and Prahlada's story, abhisheka, and an evening feast.",
+    "gridOrder": 7
+  },
+  {
+    "id": "rama-navami",
+    "name": "Rama Navami",
+    "slug": "rama-navami",
+    "shortDescription": "Lord Ramachandra's appearance day — celebrating the ideal king, husband, and son who embodied dharma in every action.",
+    "longDescription": "Rama Navami marks the appearance of Lord Ramachandra, the ideal king and hero of the Ramayana, born to King Dasharatha and Queen Kaushalya in Ayodhya. Lord Rama's life is the ultimate expression of dharma — righteous duty — in every relationship: as a son, a husband, a king, and a warrior. Devotees fast until noon, perform an abhisheka of Lord Rama's deity at the moment of His birth (usually around noon), and sing from the Ramayana. In ISKCON, Rama Navami is observed within the broader context of understanding Rama as an avatara of Vishnu/Krishna.",
+    "heroImage": "https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?w=1600&h=900&fit=crop",
+    "lunarDateNote": "Ninth day (navami) of the bright half of Chaitra (March–April). Exact date varies by location and year.",
+    "howObserved": "Fast until noon, abhisheka at midday, reading from Ramayana, kirtana, and afternoon feast.",
+    "gridOrder": 8
+  },
+  {
+    "id": "vyasa-puja",
+    "name": "Vyasa-Puja",
+    "slug": "vyasa-puja",
+    "shortDescription": "The spiritual master's appearance day — an occasion for gratitude, offerings, and renewed commitment in the disciplic line.",
+    "longDescription": "Vyasa-Puja is the annual celebration of the appearance day (birthday) of one's spiritual master — in ISKCON's case, primarily Srila Prabhupada, born on September 1, 1896. The term Vyasa refers to Srila Vyasadeva, the original compiler of the Vedic scriptures, in whose line every bonafide guru stands. On this day, disciples write and read essays of gratitude — called Vyasa-Puja offerings — expressing how the guru's teachings have transformed their lives. The ceremony is tender, literary, and deeply personal. Srila Prabhupada's Vyasa-Puja is observed at ISKCON centers worldwide with readings, kirtana, an elaborate feast, and book distribution in his honor.",
+    "heroImage": "https://images.unsplash.com/photo-1448932223592-d1fc686e76ea?w=1600&h=900&fit=crop",
+    "lunarDateNote": "Observed on the spiritual master's solar or lunar birth anniversary. Srila Prabhupada's appearance: September 1 (solar), or the corresponding lunar date.",
+    "howObserved": "Guru-puja, reading of Vyasa-Puja offerings by disciples, kirtana, feast, and book distribution.",
+    "gridOrder": 9
+  },
+  {
+    "id": "jhulan-yatra",
+    "name": "Jhulan Yatra",
+    "slug": "jhulan-yatra",
+    "shortDescription": "The Swing Festival — five days of intimate, playful worship of Radha and Krishna on decorated golden swings.",
+    "longDescription": "Jhulan Yatra — the Swing Festival — is a five-day festival celebrated in the month of Shravana (July–August) during which the Deities of Radha and Krishna are placed on beautifully decorated swings and gently swung by devotees. The festival evokes the intimate, playful pastimes of Radha and Krishna in the groves of Vrindavana, where the gentle sway of the swing, the fragrance of flowers, and the sound of kirtana create an atmosphere of transcendental sweetness. Jhulan Yatra is beloved especially by devotees who aspire for the mood of Vrindavana.",
+    "heroImage": "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=1600&h=900&fit=crop",
+    "lunarDateNote": "Five days in the bright half of Shravana (July–August). Exact dates vary by location and year.",
+    "howObserved": "Decoration of swings with flowers, gentle swinging of the Deities, kirtana in a sweet mood, flowers and fragrant offerings.",
+    "gridOrder": 10
+  },
+  {
+    "id": "snana-yatra",
+    "name": "Snana Yatra",
+    "slug": "snana-yatra",
+    "shortDescription": "The Deities' bathing ceremony — Lord Jagannath is ceremonially bathed and then 'rests' for two weeks before Ratha Yatra.",
+    "longDescription": "Snana Yatra — the bathing ceremony — is the festival preceding Ratha Yatra in which Lord Jagannath, Balarama, and Subhadra are brought from Their inner sanctum to an outdoor platform called the Snana-vedi and bathed with 108 pots of water drawn from a sacred well. After this elaborate ceremony, the Lords are said to fall ill from the bath and 'rest' in a private room — the Anasara — for approximately two weeks, during which the main Deities are not seen by the public. Small substitute images (called patitapavana) are displayed instead. At the end of this period, the Deities emerge newly dressed and decorated for Ratha Yatra.",
+    "heroImage": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1600&h=900&fit=crop",
+    "lunarDateNote": "Full moon of Jyestha (May–June). Exact date varies by location and year.",
+    "howObserved": "Ceremonial bathing of the Deities with 108 pots of water, flower offerings, kirtana, and viewing of the Snana-vedi.",
+    "gridOrder": 11
+  },
+  {
+    "id": "panihati",
+    "name": "Panihati Chida-Dahi Utsav",
+    "slug": "panihati",
+    "shortDescription": "The flat-rice-and-yogurt festival — Raghunatha Dasa Goswami's playful exchange with Lord Nityananda Prabhu.",
+    "longDescription": "The Panihati Chida-Dahi Utsav commemorates a charming pastime involving Raghunatha Dasa Goswami and Lord Nityananda Prabhu in the town of Panihati on the banks of the Ganges. As a form of loving 'punishment' for Raghunatha Dasa's desire to secretly take shelter of the Lord, Nityananda Prabhu instructed him to feed the entire assembly of devotees with chida (flat rice), dahi (yogurt), and other sweets. This he did, spending all his wealth, and in this way received the Lord's grace. In ISKCON temples, the day is observed with a large communal feast featuring chida, yogurt, bananas, and sweets — distributed freely to all.",
+    "heroImage": "https://images.unsplash.com/photo-1606914469633-bd3f3a2aa0dd?w=1600&h=900&fit=crop",
+    "lunarDateNote": "Thirteenth day (trayodashi) of the bright half of Jyestha (May–June). Exact date varies by location and year.",
+    "howObserved": "Large communal feast of chida, yogurt, bananas, and sweets, freely distributed in the spirit of Nityananda Prabhu's mercy.",
+    "gridOrder": 12
+  }
+]
