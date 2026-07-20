@@ -235,7 +235,60 @@ function MobileAccordionItem({
             exit={{ height: 0, opacity: 0 }}
             className="overflow-hidden"
           >
-            <div className="py-4 pl-4 border-l border-border mt-2">
+            <div className="py-4 pl-4 mt-2" style={{ boxShadow: "inset 3px 0 0 hsl(43 52% 52% / 0.4)" }}>
+              <div className="space-y-4 mb-4">
+                {label === "Prabhupada" && (
+                  <>
+                    <Link href="/prabhupada/his-life" className="block text-foreground/80 hover:text-primary font-sans font-light text-[13px] tracking-wide" onClick={closeMenu}>His Life</Link>
+                    <Link href="/prabhupada/his-mission" className="block text-foreground/80 hover:text-primary font-sans font-light text-[13px] tracking-wide" onClick={closeMenu}>His Mission</Link>
+                    <Link href="/prabhupada/his-books" className="block text-foreground/80 hover:text-primary font-sans font-light text-[13px] tracking-wide" onClick={closeMenu}>His Books</Link>
+                    <Link href="/prabhupada/his-disciples" className="block text-foreground/80 hover:text-primary font-sans font-light text-[13px] tracking-wide" onClick={closeMenu}>His Disciples</Link>
+                    <Link href="/prabhupada/his-travels" className="block text-foreground/80 hover:text-primary font-sans font-light text-[13px] tracking-wide" onClick={closeMenu}>His Travels</Link>
+                    <Link href="/prabhupada/guru-parampara" className="block text-foreground/80 hover:text-primary font-sans font-light text-[13px] tracking-wide" onClick={closeMenu}>Guru-Parampara</Link>
+                    <Link href="/prabhupada/teachings" className="block text-foreground/80 hover:text-primary font-sans font-light text-[13px] tracking-wide" onClick={closeMenu}>Teachings & Quotes</Link>
+                    <Link href="/prabhupada/archive" className="block text-foreground/80 hover:text-primary font-sans font-light text-[13px] tracking-wide" onClick={closeMenu}>Audio Archive</Link>
+                    <Link href="/prabhupada/letters" className="block text-foreground/80 hover:text-primary font-sans font-light text-[13px] tracking-wide" onClick={closeMenu}>Correspondence</Link>
+                  </>
+                )}
+                {label === "Library" && (
+                  <>
+                    <Link href="/library/bhagavad-gita-as-it-is" className="block text-foreground/80 hover:text-primary font-sans font-light text-[13px] tracking-wide" onClick={closeMenu}>Bhagavad-gita As It Is</Link>
+                    <Link href="/library/srimad-bhagavatam" className="block text-foreground/80 hover:text-primary font-sans font-light text-[13px] tracking-wide" onClick={closeMenu}>Srimad-Bhagavatam</Link>
+                    <Link href="/library/sri-chaitanya-charitamrita" className="block text-foreground/80 hover:text-primary font-sans font-light text-[13px] tracking-wide" onClick={closeMenu}>Sri Chaitanya-charitamrita</Link>
+                    <Link href="/library/sri-isopanisad" className="block text-foreground/80 hover:text-primary font-sans font-light text-[13px] tracking-wide" onClick={closeMenu}>Sri Isopanisad</Link>
+                    <Link href="/library/nectar-of-devotion" className="block text-foreground/80 hover:text-primary font-sans font-light text-[13px] tracking-wide" onClick={closeMenu}>Nectar of Devotion</Link>
+                  </>
+                )}
+                {label === "Festivals" && (
+                  <>
+                    <Link href="/festivals/gaura-purnima" className="block text-foreground/80 hover:text-primary font-sans font-light text-[13px] tracking-wide" onClick={closeMenu}>Gaura Purnima</Link>
+                    <Link href="/festivals/janmashtami" className="block text-foreground/80 hover:text-primary font-sans font-light text-[13px] tracking-wide" onClick={closeMenu}>Sri Krishna Janmashtami</Link>
+                    <Link href="/festivals/ratha-yatra" className="block text-foreground/80 hover:text-primary font-sans font-light text-[13px] tracking-wide" onClick={closeMenu}>Ratha Yatra</Link>
+                    <Link href="/festivals/radhastami" className="block text-foreground/80 hover:text-primary font-sans font-light text-[13px] tracking-wide" onClick={closeMenu}>Radhastami</Link>
+                    <Link href="/festivals/diwali" className="block text-foreground/80 hover:text-primary font-sans font-light text-[13px] tracking-wide" onClick={closeMenu}>Diwali / Dipavali</Link>
+                  </>
+                )}
+                {label === "Gallery" && (
+                  <>
+                    <Link href="/gallery/festival-photography" className="block text-foreground/80 hover:text-primary font-sans font-light text-[13px] tracking-wide" onClick={closeMenu}>Festival Photography</Link>
+                    <Link href="/gallery/deity-darshan" className="block text-foreground/80 hover:text-primary font-sans font-light text-[13px] tracking-wide" onClick={closeMenu}>Deity Darshan</Link>
+                    <Link href="/gallery/devotee-life-kirtan" className="block text-foreground/80 hover:text-primary font-sans font-light text-[13px] tracking-wide" onClick={closeMenu}>Devotee Life & Kirtan</Link>
+                    <Link href="/gallery/temple-architecture" className="block text-foreground/80 hover:text-primary font-sans font-light text-[13px] tracking-wide" onClick={closeMenu}>Temple Architecture</Link>
+                    <Link href="/gallery/video-highlights" className="block text-foreground/80 hover:text-primary font-sans font-light text-[13px] tracking-wide" onClick={closeMenu}>Video Highlights</Link>
+                    <Link href="/gallery/behind-the-scenes" className="block text-foreground/80 hover:text-primary font-sans font-light text-[13px] tracking-wide" onClick={closeMenu}>Behind the Scenes</Link>
+                  </>
+                )}
+                {label === "Shop" && (
+                  <>
+                    <Link href="/shop/books" className="block text-foreground/80 hover:text-primary font-sans font-light text-[13px] tracking-wide" onClick={closeMenu}>Books</Link>
+                    <Link href="/shop/deity-paraphernalia" className="block text-foreground/80 hover:text-primary font-sans font-light text-[13px] tracking-wide" onClick={closeMenu}>Deity Paraphernalia</Link>
+                    <Link href="/shop/japa-meditation" className="block text-foreground/80 hover:text-primary font-sans font-light text-[13px] tracking-wide" onClick={closeMenu}>Japa & Meditation</Link>
+                    <Link href="/shop/prasadam-incense" className="block text-foreground/80 hover:text-primary font-sans font-light text-[13px] tracking-wide" onClick={closeMenu}>Prasadam & Incense</Link>
+                    <Link href="/shop/apparel" className="block text-foreground/80 hover:text-primary font-sans font-light text-[13px] tracking-wide" onClick={closeMenu}>Apparel</Link>
+                    <Link href="/shop/music-audio" className="block text-foreground/80 hover:text-primary font-sans font-light text-[13px] tracking-wide" onClick={closeMenu}>Music & Audio</Link>
+                  </>
+                )}
+              </div>
               <Link href={getSectionPath(label)} className="text-primary font-sans font-light text-[13px] tracking-widest uppercase flex items-center mb-4" onClick={closeMenu}>
                 Visit {label} Overview <ArrowRight className="w-4 h-4 ml-2" />
               </Link>
@@ -261,56 +314,68 @@ function MegaMenuContent({
       case "Prabhupada":
         return (
           <div className="grid grid-cols-3 gap-x-12 gap-y-8">
-            <MenuCell icon={<User className="w-4 h-4" />} title="His Life" desc="From Calcutta to New York and beyond." href="/prabhupada#his-life" onClick={closeMenu} />
-            <MenuCell icon={<Map className="w-4 h-4" />} title="His Mission" desc="The founding of ISKCON." href="/prabhupada#his-mission" onClick={closeMenu} />
-            <MenuCell icon={<Book className="w-4 h-4" />} title="His Books" desc="The Bhaktivedanta purports." href="/prabhupada#his-books" onClick={closeMenu} />
+            <MenuCell icon={<User className="w-4 h-4" />} title="His Life" desc="From Calcutta to New York and beyond." href="/prabhupada/his-life" onClick={closeMenu} />
+            <MenuCell icon={<Map className="w-4 h-4" />} title="His Mission" desc="The founding of ISKCON." href="/prabhupada/his-mission" onClick={closeMenu} />
+            <MenuCell icon={<Book className="w-4 h-4" />} title="His Books" desc="The Bhaktivedanta purports." href="/prabhupada/his-books" onClick={closeMenu} />
             
-            <MenuCell icon={<Users className="w-4 h-4" />} title="His Disciples" desc="Pioneers of the movement." href="/prabhupada#his-disciples" onClick={closeMenu} />
-            <MenuCell icon={<Map className="w-4 h-4" />} title="His Travels" desc="Circling the globe fourteen times." href="/prabhupada#his-travels" onClick={closeMenu} />
-            <MenuCell icon={<Users2 className="w-4 h-4" />} title="Guru-Parampara" desc="The disciplic succession." href="/prabhupada#guru-parampara" onClick={closeMenu} />
+            <MenuCell icon={<Users className="w-4 h-4" />} title="His Disciples" desc="Pioneers of the movement." href="/prabhupada/his-disciples" onClick={closeMenu} />
+            <MenuCell icon={<Map className="w-4 h-4" />} title="His Travels" desc="Circling the globe fourteen times." href="/prabhupada/his-travels" onClick={closeMenu} />
+            <MenuCell icon={<Users2 className="w-4 h-4" />} title="Guru-Parampara" desc="The disciplic succession." href="/prabhupada/guru-parampara" onClick={closeMenu} />
             
-            <MenuCell icon={<MessageSquare className="w-4 h-4" />} title="Teachings & Quotes" desc="Essential philosophical instructions." href="/prabhupada#teachings" onClick={closeMenu} />
-            <MenuCell icon={<Video className="w-4 h-4" />} title="Audio Archive" desc="Lectures and conversations." href="/prabhupada#archive" onClick={closeMenu} />
-            <MenuCell icon={<Mail className="w-4 h-4" />} title="Correspondence" desc="Personal guidance to devotees." href="/prabhupada#letters" onClick={closeMenu} />
+            <MenuCell icon={<MessageSquare className="w-4 h-4" />} title="Teachings & Quotes" desc="Essential philosophical instructions." href="/prabhupada/teachings" onClick={closeMenu} />
+            <MenuCell icon={<Video className="w-4 h-4" />} title="Audio Archive" desc="Lectures and conversations." href="/prabhupada/archive" onClick={closeMenu} />
+            <MenuCell icon={<Mail className="w-4 h-4" />} title="Correspondence" desc="Personal guidance to devotees." href="/prabhupada/letters" onClick={closeMenu} />
           </div>
         );
       case "Library":
         return (
           <div className="grid grid-cols-4 gap-12">
             <div className="space-y-6">
-              <h4 className="font-sans font-light text-[11px] tracking-[0.3em] uppercase text-primary border-b border-border pb-4">Core Scriptures</h4>
+              <h4 className="font-sans font-light text-[11px] tracking-[0.3em] uppercase text-primary pb-4 relative">
+                Core Scriptures
+                <div className="absolute bottom-0 left-0 w-full h-[1px] bg-border/30" />
+              </h4>
               <ul className="space-y-4">
-                <MenuTextLink title="Bhagavad-gita As It Is" href="/library?cat=core" onClick={closeMenu} />
-                <MenuTextLink title="Srimad-Bhagavatam" href="/library?cat=core" onClick={closeMenu} />
-                <MenuTextLink title="Sri Chaitanya-charitamrita" href="/library?cat=core" onClick={closeMenu} />
-                <MenuTextLink title="Sri Isopanisad" href="/library?cat=core" onClick={closeMenu} />
+                <MenuTextLink title="Bhagavad-gita As It Is" href="/library/bhagavad-gita-as-it-is" onClick={closeMenu} />
+                <MenuTextLink title="Srimad-Bhagavatam" href="/library/srimad-bhagavatam" onClick={closeMenu} />
+                <MenuTextLink title="Sri Chaitanya-charitamrita" href="/library/sri-chaitanya-charitamrita" onClick={closeMenu} />
+                <MenuTextLink title="Sri Isopanisad" href="/library/sri-isopanisad" onClick={closeMenu} />
               </ul>
             </div>
             <div className="space-y-6">
-              <h4 className="font-sans font-light text-[11px] tracking-[0.3em] uppercase text-primary border-b border-border pb-4">Practical Philosophy</h4>
+              <h4 className="font-sans font-light text-[11px] tracking-[0.3em] uppercase text-primary pb-4 relative">
+                Practical Philosophy
+                <div className="absolute bottom-0 left-0 w-full h-[1px] bg-border/30" />
+              </h4>
               <ul className="space-y-4">
-                <MenuTextLink title="Nectar of Devotion" href="/library?cat=practical" onClick={closeMenu} />
-                <MenuTextLink title="Nectar of Instruction" href="/library?cat=practical" onClick={closeMenu} />
-                <MenuTextLink title="Raja-Vidya" href="/library?cat=practical" onClick={closeMenu} />
-                <MenuTextLink title="Perfect Questions Perfect Answers" href="/library?cat=practical" onClick={closeMenu} />
+                <MenuTextLink title="Nectar of Devotion" href="/library/nectar-of-devotion" onClick={closeMenu} />
+                <MenuTextLink title="Nectar of Instruction" href="/library/nectar-of-instruction" onClick={closeMenu} />
+                <MenuTextLink title="Raja-Vidya" href="/library/raja-vidya" onClick={closeMenu} />
+                <MenuTextLink title="Perfect Questions Perfect Answers" href="/library/perfect-questions-perfect-answers" onClick={closeMenu} />
               </ul>
             </div>
             <div className="space-y-6">
-              <h4 className="font-sans font-light text-[11px] tracking-[0.3em] uppercase text-primary border-b border-border pb-4">Life & Story</h4>
+              <h4 className="font-sans font-light text-[11px] tracking-[0.3em] uppercase text-primary pb-4 relative">
+                Life & Story
+                <div className="absolute bottom-0 left-0 w-full h-[1px] bg-border/30" />
+              </h4>
               <ul className="space-y-4">
-                <MenuTextLink title="Krishna Book" href="/library?cat=life" onClick={closeMenu} />
-                <MenuTextLink title="Teachings of Lord Caitanya" href="/library?cat=life" onClick={closeMenu} />
-                <MenuTextLink title="Easy Journey to Other Planets" href="/library?cat=life" onClick={closeMenu} />
-                <MenuTextLink title="Science of Self-Realization" href="/library?cat=life" onClick={closeMenu} />
+                <MenuTextLink title="Krishna Book" href="/library/krishna-book" onClick={closeMenu} />
+                <MenuTextLink title="Teachings of Lord Caitanya" href="/library/teachings-of-lord-caitanya" onClick={closeMenu} />
+                <MenuTextLink title="Easy Journey to Other Planets" href="/library/easy-journey-to-other-planets" onClick={closeMenu} />
+                <MenuTextLink title="Science of Self-Realization" href="/library/science-of-self-realization" onClick={closeMenu} />
               </ul>
             </div>
             <div className="space-y-6">
-              <h4 className="font-sans font-light text-[11px] tracking-[0.3em] uppercase text-primary border-b border-border pb-4">Study & Reflection</h4>
+              <h4 className="font-sans font-light text-[11px] tracking-[0.3em] uppercase text-primary pb-4 relative">
+                Study & Reflection
+                <div className="absolute bottom-0 left-0 w-full h-[1px] bg-border/30" />
+              </h4>
               <ul className="space-y-4">
-                <MenuTextLink title="Beyond Birth and Death" href="/library?cat=study" onClick={closeMenu} />
-                <MenuTextLink title="Elevation to Krishna Consciousness" href="/library?cat=study" onClick={closeMenu} />
-                <MenuTextLink title="Path of Perfection" href="/library?cat=study" onClick={closeMenu} />
-                <MenuTextLink title="Prabhupada-lilamrta" href="/library?cat=study" onClick={closeMenu} />
+                <MenuTextLink title="Beyond Birth and Death" href="/library/beyond-birth-and-death" onClick={closeMenu} />
+                <MenuTextLink title="Elevation to Krishna Consciousness" href="/library/elevation-to-krishna-consciousness" onClick={closeMenu} />
+                <MenuTextLink title="Path of Perfection" href="/library/path-of-perfection" onClick={closeMenu} />
+                <MenuTextLink title="Prabhupada-lilamrta" href="/library/prabhupada-lilamrta" onClick={closeMenu} />
               </ul>
             </div>
           </div>
@@ -334,27 +399,27 @@ function MegaMenuContent({
       case "Gallery":
         return (
           <div className="grid grid-cols-2 gap-x-16 gap-y-8 max-w-4xl">
-            <MenuCell icon={<Camera className="w-4 h-4" />} title="Festival Photography" desc="Joyous celebrations and vibrant scenes." href="/gallery?category=festival-photography" onClick={closeMenu} />
-            <MenuCell icon={<ImageIcon className="w-4 h-4" />} title="Deity Darshan" desc="The beautiful forms of the Lord." href="/gallery?category=deity-darshan" onClick={closeMenu} />
+            <MenuCell icon={<Camera className="w-4 h-4" />} title="Festival Photography" desc="Joyous celebrations and vibrant scenes." href="/gallery/festival-photography" onClick={closeMenu} />
+            <MenuCell icon={<ImageIcon className="w-4 h-4" />} title="Deity Darshan" desc="The beautiful forms of the Lord." href="/gallery/deity-darshan" onClick={closeMenu} />
             
-            <MenuCell icon={<Users className="w-4 h-4" />} title="Devotee Life & Kirtan" desc="Congregational chanting and community." href="/gallery?category=devotee-life-kirtan" onClick={closeMenu} />
-            <MenuCell icon={<ShieldCheck className="w-4 h-4" />} title="Temple Architecture" desc="Sacred spaces around the world." href="/gallery?category=temple-architecture" onClick={closeMenu} />
+            <MenuCell icon={<Users className="w-4 h-4" />} title="Devotee Life & Kirtan" desc="Congregational chanting and community." href="/gallery/devotee-life-kirtan" onClick={closeMenu} />
+            <MenuCell icon={<ShieldCheck className="w-4 h-4" />} title="Temple Architecture" desc="Sacred spaces around the world." href="/gallery/temple-architecture" onClick={closeMenu} />
             
-            <MenuCell icon={<Film className="w-4 h-4" />} title="Video Highlights" desc="Lectures, kirtans, and tours." href="/gallery?category=video-highlights" onClick={closeMenu} />
-            <MenuCell icon={<User className="w-4 h-4" />} title="Behind the Scenes" desc="Service and preparation." href="/gallery?category=behind-the-scenes" onClick={closeMenu} />
+            <MenuCell icon={<Film className="w-4 h-4" />} title="Video Highlights" desc="Lectures, kirtans, and tours." href="/gallery/video-highlights" onClick={closeMenu} />
+            <MenuCell icon={<User className="w-4 h-4" />} title="Behind the Scenes" desc="Service and preparation." href="/gallery/behind-the-scenes" onClick={closeMenu} />
           </div>
         );
       case "Shop":
         return (
           <div className="grid grid-cols-2 gap-x-16 gap-y-8 max-w-4xl">
-            <MenuCell icon={<BookOpen className="w-4 h-4" />} title="Books" desc="Vedic literature and philosophy." href="/shop?cat=books" onClick={closeMenu} />
-            <MenuCell icon={<Speaker className="w-4 h-4" />} title="Deity Paraphernalia" desc="Items for home worship." href="/shop?cat=deity" onClick={closeMenu} />
+            <MenuCell icon={<BookOpen className="w-4 h-4" />} title="Books" desc="Vedic literature and philosophy." href="/shop/books" onClick={closeMenu} />
+            <MenuCell icon={<Speaker className="w-4 h-4" />} title="Deity Paraphernalia" desc="Items for home worship." href="/shop/deity-paraphernalia" onClick={closeMenu} />
             
-            <MenuCell icon={<ShoppingBag className="w-4 h-4" />} title="Japa & Meditation" desc="Beads, bags, and meditation aids." href="/shop?cat=japa" onClick={closeMenu} />
-            <MenuCell icon={<ShoppingBag className="w-4 h-4" />} title="Prasadam & Incense" desc="Scents and sanctified items." href="/shop?cat=incense" onClick={closeMenu} />
+            <MenuCell icon={<ShoppingBag className="w-4 h-4" />} title="Japa & Meditation" desc="Beads, bags, and meditation aids." href="/shop/japa-meditation" onClick={closeMenu} />
+            <MenuCell icon={<ShoppingBag className="w-4 h-4" />} title="Prasadam & Incense" desc="Scents and sanctified items." href="/shop/prasadam-incense" onClick={closeMenu} />
             
-            <MenuCell icon={<Shirt className="w-4 h-4" />} title="Apparel" desc="Devotional clothing." href="/shop?cat=apparel" onClick={closeMenu} />
-            <MenuCell icon={<Music className="w-4 h-4" />} title="Music & Audio" desc="Kirtan and lecture recordings." href="/shop?cat=music" onClick={closeMenu} />
+            <MenuCell icon={<Shirt className="w-4 h-4" />} title="Apparel" desc="Devotional clothing." href="/shop/apparel" onClick={closeMenu} />
+            <MenuCell icon={<Music className="w-4 h-4" />} title="Music & Audio" desc="Kirtan and lecture recordings." href="/shop/music-audio" onClick={closeMenu} />
           </div>
         );
       default:
