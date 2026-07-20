@@ -60,7 +60,7 @@ export default function FestivalDetail() {
           Back to Festivals
         </Link>
 
-        <div className="bg-card border border-border p-10 md:p-20 shadow-2xl mb-24 relative before:absolute before:inset-0 before:border before:border-primary/10 before:m-2">
+        <div className="bg-card shadow-card p-10 md:p-20 mb-24 relative before:absolute before:inset-0 before:m-2">
           <div className="mb-6 flex items-center gap-4">
             <div className="w-8 h-[1px] bg-primary"></div>
             <span className="font-sans font-light text-[10px] tracking-[0.3em] uppercase text-primary">Vaishnava Calendar</span>
@@ -68,7 +68,7 @@ export default function FestivalDetail() {
           
           <h1 className="font-display italic font-light text-5xl md:text-7xl lg:text-8xl mb-12 text-foreground tracking-tight leading-[0.9]">{festival.name}</h1>
           
-          <div className="flex items-start gap-5 border border-border p-6 mb-16 bg-background/50">
+          <div className="flex items-start gap-5 shadow-card p-6 mb-16 bg-background/50">
             <Info className="w-5 h-5 shrink-0 text-primary mt-0.5" strokeWidth={1} />
             <p className="font-sans font-light text-[13px] tracking-wide text-foreground/80">{festival.lunarDateNote}</p>
           </div>
@@ -89,7 +89,7 @@ export default function FestivalDetail() {
         {/* Gallery Strip */}
         {festivalPhotos.length > 0 && (
           <div>
-            <div className="flex items-center gap-6 mb-12 border-b border-border pb-6">
+            <div className="flex items-center gap-6 mb-12 pb-6">
               <h2 className="font-display font-light text-4xl">Scenes from {festival.name}</h2>
               <div className="flex-grow"></div>
             </div>
@@ -98,8 +98,19 @@ export default function FestivalDetail() {
               {festivalPhotos.map((photo, idx) => (
                 <div 
                   key={photo.id} 
-                  className="aspect-square cursor-pointer group relative overflow-hidden bg-card border border-border"
+                  className="aspect-square cursor-pointer group relative overflow-hidden bg-card shadow-card transition-all duration-[700ms] ease-[cubic-bezier(0.25,0.1,0.25,1)]"
+                  style={{ transition: "box-shadow 700ms cubic-bezier(0.25,0.1,0.25,1), transform 700ms cubic-bezier(0.25,0.1,0.25,1)" }}
                   onClick={() => setLightboxIndex(idx)}
+                  onMouseEnter={e => {
+                    const el = e.currentTarget as HTMLElement;
+                    el.style.boxShadow = "0 2px 6px rgba(0,0,0,0.65), 0 12px 36px rgba(0,0,0,0.50), 0 28px 72px rgba(0,0,0,0.35)";
+                    el.style.transform = "translateY(-4px)";
+                  }}
+                  onMouseLeave={e => {
+                    const el = e.currentTarget as HTMLElement;
+                    el.style.boxShadow = "";
+                    el.style.transform = "translateY(0)";
+                  }}
                 >
                   <img 
                     src={photo.thumbnail} 
@@ -108,7 +119,7 @@ export default function FestivalDetail() {
                   />
                   {photo.type === "video" && (
                     <div className="absolute inset-0 flex items-center justify-center bg-background/20 group-hover:bg-background/40 transition-colors duration-[600ms]">
-                      <div className="w-16 h-16 border border-white/30 rounded-full flex items-center justify-center backdrop-blur-sm group-hover:border-primary transition-colors duration-[600ms]">
+                      <div className="w-16 h-16 rounded-full flex items-center justify-center backdrop-blur-sm shadow-card group-hover:shadow-card-hover transition-all duration-[600ms]">
                         <Play className="w-6 h-6 text-white ml-1 group-hover:text-primary transition-colors duration-[600ms]" strokeWidth={1} />
                       </div>
                     </div>
@@ -144,7 +155,7 @@ export default function FestivalDetail() {
             >
               <div className="relative flex-grow flex items-center justify-center mb-8">
                 {festivalPhotos[lightboxIndex].type === "video" ? (
-                  <div className="aspect-video w-full max-w-5xl border border-border">
+                  <div className="aspect-video w-full max-w-5xl shadow-panel">
                     <iframe 
                       src={`${festivalPhotos[lightboxIndex].source}?autoplay=1`} 
                       className="w-full h-full border-0"
@@ -156,7 +167,7 @@ export default function FestivalDetail() {
                   <img 
                     src={festivalPhotos[lightboxIndex].source} 
                     alt={festivalPhotos[lightboxIndex].alt} 
-                    className="max-w-full max-h-[70vh] object-contain border border-border p-2 bg-card/50"
+                    className="max-w-full max-h-[70vh] object-contain shadow-panel p-2 bg-card/50"
                   />
                 )}
               </div>

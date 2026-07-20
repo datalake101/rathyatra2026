@@ -14,12 +14,8 @@ export default function Home() {
       {/* Hero Section */}
       <section className="relative h-[100dvh] w-full flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <img 
-            src="https://images.unsplash.com/photo-1543039625-14a2946f3338?w=2000&q=80&fit=crop" 
-            alt="ISKCON Temple Altar" 
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-[rgba(10,9,6,0.7)]" />
+          <div className="absolute inset-0 bg-background" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_40%,rgba(191,154,63,0.04)_0%,transparent_70%)]" />
         </div>
         
         <div className="relative z-10 flex flex-col items-center justify-center w-full px-6">
@@ -59,7 +55,7 @@ export default function Home() {
       </section>
 
       {/* Section Entry Cards (Editorial List) */}
-      <section className="w-full bg-background border-t border-border">
+      <section className="w-full bg-background">
         <div className="flex flex-col">
           <EntryRow 
             number="01"
@@ -101,28 +97,28 @@ export default function Home() {
       </section>
 
       {/* "This Month" Festival Strip */}
-      <section className="w-full bg-card border-t border-border pt-20 pb-20">
+      <section className="w-full bg-card pt-20 pb-20">
         <div className="max-w-7xl mx-auto px-6">
           <div className="mb-12">
             <span className="font-sans font-extralight text-[10px] tracking-[0.3em] uppercase text-foreground">THIS MONTH</span>
           </div>
 
           {isFestivalsLoading ? (
-            <div className="flex flex-col md:flex-row w-full border-t border-b border-border/50">
+            <div className="flex flex-col md:flex-row w-full shadow-card">
               {[1, 2, 3].map(i => (
-                <div key={i} className="flex-1 p-8 md:p-12 border-b md:border-b-0 md:border-r border-border/50 last:border-0">
+                <div key={i} className="flex-1 p-8 md:p-12">
                   <Skeleton className="h-8 w-2/3 mb-4" />
                   <Skeleton className="h-4 w-1/3" />
                 </div>
               ))}
             </div>
           ) : (
-            <div className="flex flex-col md:flex-row w-full border-t border-b border-border/50">
+            <div className="flex flex-col md:flex-row w-full shadow-card">
               {upcomingFestivals.map(festival => (
                 <Link 
                   key={festival.id} 
                   href={`/festivals/${festival.slug}`} 
-                  className="group flex-1 p-8 md:p-12 border-b md:border-b-0 md:border-r border-border/50 last:border-0 hover:bg-background transition-colors duration-[600ms]"
+                  className="group flex-1 p-8 md:p-12 hover:bg-background transition-all duration-[600ms]"
                 >
                   <h3 className="font-display font-light text-3xl md:text-4xl mb-4 text-foreground group-hover:text-primary transition-colors duration-[600ms]">
                     {festival.name}
@@ -144,7 +140,18 @@ function EntryRow({ number, title, desc, href }: { number: string, title: string
   return (
     <Link 
       href={href} 
-      className="group block w-full border-b border-border hover:bg-card transition-colors duration-[600ms] cursor-pointer"
+      className="group block w-full transition-all duration-[700ms] ease-[cubic-bezier(0.25,0.1,0.25,1)] cursor-pointer"
+      style={{ transition: "box-shadow 700ms cubic-bezier(0.25,0.1,0.25,1), transform 700ms cubic-bezier(0.25,0.1,0.25,1)" }}
+      onMouseEnter={e => {
+        const el = e.currentTarget as HTMLElement;
+        el.style.boxShadow = "0 2px 6px rgba(0,0,0,0.65), 0 12px 36px rgba(0,0,0,0.50), 0 28px 72px rgba(0,0,0,0.35)";
+        el.style.transform = "translateY(-4px)";
+      }}
+      onMouseLeave={e => {
+        const el = e.currentTarget as HTMLElement;
+        el.style.boxShadow = "";
+        el.style.transform = "translateY(0)";
+      }}
     >
       <div className="max-w-7xl mx-auto px-6 py-10 md:py-16 flex flex-col md:flex-row items-start md:items-center justify-between">
         

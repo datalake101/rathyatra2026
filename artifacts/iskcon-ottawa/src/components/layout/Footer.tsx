@@ -2,7 +2,7 @@ import { Link } from "wouter";
 
 export function Footer() {
   return (
-    <footer className="bg-background border-t border-border mt-auto">
+    <footer className="bg-background mt-auto">
       <div className="max-w-7xl mx-auto px-6 py-16 md:py-24">
         
         <div className="flex flex-col items-center justify-center mb-20">

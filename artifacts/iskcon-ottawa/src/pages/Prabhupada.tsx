@@ -11,7 +11,7 @@ export default function Prabhupada() {
   return (
     <div className="w-full">
       {/* Header */}
-      <div className="border-b border-border bg-card">
+      <div className="bg-card">
         <div className="max-w-7xl mx-auto px-6 py-24 md:py-40 text-center">
           <div className="flex justify-center items-center gap-4 mb-10">
             <div className="h-[1px] w-12 bg-primary"></div>
@@ -54,7 +54,7 @@ export default function Prabhupada() {
             </div>
           ) : founder ? (
             <div className="font-sans font-light text-[17px] leading-[2.2] text-foreground/80 space-y-10">
-              <div className="relative mb-16 border border-border p-3 bg-card">
+              <div className="relative mb-16 shadow-card p-3 bg-card">
                 <div className="absolute inset-0 bg-gradient-to-t from-background/50 to-transparent z-10 mix-blend-multiply pointer-events-none" />
                 <img 
                   src={founder.photo} 
@@ -79,7 +79,7 @@ export default function Prabhupada() {
         </div>
 
         {/* Disciples Grid */}
-        <div id="his-disciples" className="scroll-mt-40 pt-24 border-t border-border">
+        <div id="his-disciples" className="scroll-mt-40 pt-24">
           <h2 className="font-display font-light text-5xl mb-8 text-center">Senior Disciples & Leaders</h2>
           <p className="text-center text-muted-foreground font-sans font-light text-lg mb-20 max-w-2xl mx-auto leading-relaxed">
             Those who took up the mission and expanded it, dedicating their lives to fulfilling the order of their spiritual master.
@@ -88,7 +88,7 @@ export default function Prabhupada() {
           {isLoading ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
               {[1, 2, 3, 4, 5, 6].map(i => (
-                <div key={i} className="border border-border p-10 bg-card">
+                <div key={i} className="shadow-card p-10 bg-card">
                   <Skeleton className="w-24 h-24 rounded-full mb-8 bg-muted/50" />
                   <Skeleton className="h-8 w-2/3 mb-4 bg-muted/50" />
                   <Skeleton className="h-4 w-full bg-muted/50" />
@@ -98,8 +98,22 @@ export default function Prabhupada() {
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
               {seniorDisciples.map(disciple => (
-                <div key={disciple.id} className="group border border-border p-10 bg-card hover:border-primary/40 transition-colors duration-[600ms] flex flex-col items-center text-center">
-                  <div className="w-32 h-32 rounded-full overflow-hidden border border-border p-1 mb-8 group-hover:border-primary/50 transition-colors duration-[600ms]">
+                <div 
+                  key={disciple.id} 
+                  className="group shadow-card p-10 bg-card transition-all duration-[700ms] ease-[cubic-bezier(0.25,0.1,0.25,1)] flex flex-col items-center text-center"
+                  style={{ transition: "box-shadow 700ms cubic-bezier(0.25,0.1,0.25,1), transform 700ms cubic-bezier(0.25,0.1,0.25,1)" }}
+                  onMouseEnter={e => {
+                    const el = e.currentTarget as HTMLElement;
+                    el.style.boxShadow = "0 2px 6px rgba(0,0,0,0.65), 0 12px 36px rgba(0,0,0,0.50), 0 28px 72px rgba(0,0,0,0.35)";
+                    el.style.transform = "translateY(-4px)";
+                  }}
+                  onMouseLeave={e => {
+                    const el = e.currentTarget as HTMLElement;
+                    el.style.boxShadow = "";
+                    el.style.transform = "translateY(0)";
+                  }}
+                >
+                  <div className="w-32 h-32 rounded-full overflow-hidden shadow-input p-1 mb-8 group-hover:shadow-card transition-all duration-[600ms]">
                     <img 
                       src={disciple.photo} 
                       alt={disciple.name}
@@ -109,7 +123,7 @@ export default function Prabhupada() {
                   <h3 className="font-display italic text-3xl font-light mb-3 group-hover:text-primary transition-colors duration-[600ms]">{disciple.name}</h3>
                   <div className="font-sans font-light text-[10px] tracking-[0.2em] text-primary uppercase mb-6">{disciple.role}</div>
                   <p className="font-sans font-light text-[13px] leading-relaxed text-foreground/70 mb-8 flex-grow">{disciple.shortBio}</p>
-                  <div className="font-sans font-light text-[11px] tracking-widest text-muted-foreground uppercase border-t border-border pt-6 w-full mt-auto">
+                  <div className="font-sans font-light text-[11px] tracking-widest text-muted-foreground uppercase pt-6 w-full mt-auto">
                     Region: <span className="text-foreground/80">{disciple.region}</span>
                   </div>
                 </div>
@@ -133,9 +147,20 @@ function Tile({ title, desc, icon, id }: { title: string, desc: string, icon: Re
     <a 
       href={`#${id}`}
       onClick={scrollTo}
-      className="group flex flex-col items-start border border-border p-10 bg-card hover:bg-background transition-colors duration-[600ms] hover:border-primary/50 cursor-pointer"
+      className="group flex flex-col items-start shadow-card p-10 bg-card hover:bg-background transition-all duration-[700ms] ease-[cubic-bezier(0.25,0.1,0.25,1)] cursor-pointer"
+      style={{ transition: "box-shadow 700ms cubic-bezier(0.25,0.1,0.25,1), transform 700ms cubic-bezier(0.25,0.1,0.25,1)" }}
+      onMouseEnter={e => {
+        const el = e.currentTarget as HTMLElement;
+        el.style.boxShadow = "0 2px 6px rgba(0,0,0,0.65), 0 12px 36px rgba(0,0,0,0.50), 0 28px 72px rgba(0,0,0,0.35)";
+        el.style.transform = "translateY(-4px)";
+      }}
+      onMouseLeave={e => {
+        const el = e.currentTarget as HTMLElement;
+        el.style.boxShadow = "";
+        el.style.transform = "translateY(0)";
+      }}
     >
-      <div className="mb-8 w-12 h-12 flex items-center justify-center border border-border rounded-full text-foreground/50 group-hover:text-primary group-hover:border-primary transition-colors duration-[600ms]">
+      <div className="mb-8 w-12 h-12 flex items-center justify-center shadow-input rounded-full text-foreground/50 group-hover:text-primary transition-all duration-[600ms]">
         {icon}
       </div>
       <h3 className="font-display italic text-3xl font-light mb-4 group-hover:text-primary transition-colors duration-[600ms]">{title}</h3>

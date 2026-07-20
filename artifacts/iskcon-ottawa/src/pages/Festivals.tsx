@@ -12,7 +12,7 @@ export default function Festivals() {
   return (
     <div className="w-full min-h-[100dvh] pb-32">
       <div className="max-w-7xl mx-auto px-6 py-20 md:py-32">
-        <div className="mb-20 pb-16 border-b border-border flex flex-col md:flex-row md:items-end justify-between gap-12">
+        <div className="mb-20 pb-16 flex flex-col md:flex-row md:items-end justify-between gap-12">
           <div>
             <div className="flex items-center gap-4 mb-6">
               <div className="h-[1px] w-12 bg-primary"></div>
@@ -24,7 +24,7 @@ export default function Festivals() {
             </p>
           </div>
           
-          <div className="flex items-start gap-4 p-6 border border-border max-w-sm">
+          <div className="flex items-start gap-4 p-6 shadow-card max-w-sm">
             <Info className="w-4 h-4 shrink-0 text-primary mt-1" strokeWidth={1.5} />
             <p className="font-sans font-light text-[12px] leading-relaxed text-muted-foreground">
               Festival dates follow the Vaishnava lunar calendar and vary by location and year.
@@ -35,7 +35,7 @@ export default function Festivals() {
         {isLoading ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 mb-24">
             {[1, 2, 3, 4, 5, 6, 7, 8].map(i => (
-              <div key={i} className="border border-border">
+              <div key={i} className="shadow-card">
                 <Skeleton className="h-64 w-full rounded-none bg-muted/50" />
                 <div className="p-8">
                   <Skeleton className="h-8 w-3/4 mb-4 bg-muted/50" />
@@ -51,9 +51,20 @@ export default function Festivals() {
               <Link 
                 key={festival.id} 
                 href={`/festivals/${festival.slug}`}
-                className="group flex flex-col border border-border hover:border-primary/50 transition-all duration-[600ms] hover:scale-[1.01]"
+                className="group flex flex-col shadow-card bg-card transition-all duration-[700ms] ease-[cubic-bezier(0.25,0.1,0.25,1)]"
+                style={{ transition: "box-shadow 700ms cubic-bezier(0.25,0.1,0.25,1), transform 700ms cubic-bezier(0.25,0.1,0.25,1)" }}
+                onMouseEnter={e => {
+                  const el = e.currentTarget as HTMLElement;
+                  el.style.boxShadow = "0 2px 6px rgba(0,0,0,0.65), 0 12px 36px rgba(0,0,0,0.50), 0 28px 72px rgba(0,0,0,0.35)";
+                  el.style.transform = "translateY(-4px)";
+                }}
+                onMouseLeave={e => {
+                  const el = e.currentTarget as HTMLElement;
+                  el.style.boxShadow = "";
+                  el.style.transform = "translateY(0)";
+                }}
               >
-                <div className="h-64 overflow-hidden relative border-b border-border">
+                <div className="h-64 overflow-hidden relative">
                   <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent z-10" />
                   <img 
                     src={festival.heroImage} 
@@ -83,11 +94,11 @@ export default function Festivals() {
         )}
 
         {/* Lunar Timing Reference Strip */}
-        <div className="border border-border p-10 md:p-16">
-          <h3 className="font-display text-4xl mb-12 border-b border-border pb-6 font-light text-foreground/80">Annual Timing Reference</h3>
+        <div className="shadow-card p-10 md:p-16 bg-card">
+          <h3 className="font-display text-4xl mb-12 pb-6 font-light text-foreground/80">Annual Timing Reference</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-16 gap-y-6">
             {sortedFestivals.map(festival => (
-              <div key={`ref-${festival.id}`} className="py-3 flex justify-between items-baseline border-b border-border/40 hover:border-primary/40 transition-colors duration-[600ms] group">
+              <div key={`ref-${festival.id}`} className="py-3 flex justify-between items-baseline group">
                 <span className="font-display text-xl font-light text-foreground group-hover:text-primary transition-colors duration-[600ms]">{festival.name}</span>
                 <span className="font-sans font-light text-[11px] tracking-wider text-muted-foreground">{festival.lunarDateNote}</span>
               </div>

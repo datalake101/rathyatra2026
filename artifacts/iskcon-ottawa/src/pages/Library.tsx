@@ -28,7 +28,7 @@ export default function Library() {
 
   return (
     <div className="w-full max-w-7xl mx-auto px-6 py-20 md:py-32">
-      <div className="mb-20 pb-16 border-b border-border">
+      <div className="mb-20 pb-16">
         <div className="flex items-center gap-4 mb-6">
           <div className="h-[1px] w-12 bg-primary"></div>
           <span className="font-sans font-light text-[11px] tracking-[0.3em] uppercase text-primary">The Bhaktivedanta Archives</span>
@@ -90,7 +90,7 @@ export default function Library() {
               ))}
             </div>
           ) : filteredBooks.length === 0 ? (
-            <div className="py-32 text-center border border-border bg-card/30">
+            <div className="py-32 text-center shadow-card bg-card/30">
               <BookOpen className="w-10 h-10 mx-auto text-muted-foreground/30 mb-6" strokeWidth={1} />
               <h3 className="font-display italic text-2xl font-light mb-3">No books found</h3>
               <p className="font-sans font-light text-[13px] text-muted-foreground">Try adjusting your filters to see more results.</p>
@@ -112,9 +112,20 @@ export default function Library() {
                     exit={{ opacity: 0, scale: 0.95 }}
                     transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
                     key={book.id} 
-                    className="flex gap-6 group hover:scale-[1.01] transition-transform duration-[700ms]"
+                    className="flex gap-6 group bg-card shadow-card cursor-pointer transition-all duration-[700ms] ease-[cubic-bezier(0.25,0.1,0.25,1)] p-4"
+                    style={{ transition: "box-shadow 700ms cubic-bezier(0.25,0.1,0.25,1), transform 700ms cubic-bezier(0.25,0.1,0.25,1)" }}
+                    onMouseEnter={e => {
+                      const el = e.currentTarget as HTMLElement;
+                      el.style.boxShadow = "0 2px 6px rgba(0,0,0,0.65), 0 12px 36px rgba(0,0,0,0.50), 0 28px 72px rgba(0,0,0,0.35)";
+                      el.style.transform = "translateY(-4px)";
+                    }}
+                    onMouseLeave={e => {
+                      const el = e.currentTarget as HTMLElement;
+                      el.style.boxShadow = "";
+                      el.style.transform = "translateY(0)";
+                    }}
                   >
-                    <div className="w-28 shrink-0 border border-border group-hover:border-primary/50 transition-colors duration-[600ms] relative">
+                    <div className="w-28 shrink-0 relative shadow-card">
                       <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-background/10 to-transparent opacity-60 mix-blend-multiply group-hover:opacity-20 transition-opacity duration-[600ms] z-10" />
                       <img 
                         src={book.coverImage} 
@@ -159,10 +170,10 @@ function FilterBtn({ children, active, onClick }: { children: React.ReactNode, a
   return (
     <button 
       onClick={onClick}
-      className={`text-left font-sans font-light text-[13px] tracking-wide py-2 pl-4 border-l transition-colors duration-[600ms] ${
+      className={`text-left font-sans font-light text-[13px] tracking-wide py-2 pl-4 transition-colors duration-[600ms] ${
         active 
-          ? "border-primary text-primary bg-card/50" 
-          : "border-transparent text-muted-foreground hover:text-foreground hover:border-border hover:bg-card/20"
+          ? "text-primary bg-card/50 shadow-card" 
+          : "text-muted-foreground hover:text-foreground hover:bg-card/20"
       }`}
     >
       {children}
@@ -172,7 +183,7 @@ function FilterBtn({ children, active, onClick }: { children: React.ReactNode, a
 
 function LevelBadge({ level }: { level: string }) {
   return (
-    <span className="font-sans font-light text-[10px] uppercase tracking-[0.2em] text-foreground/50 border border-border px-2 py-1">
+    <span className="font-sans font-light text-[10px] uppercase tracking-[0.2em] text-foreground/50 px-2 py-1 shadow-input">
       {level}
     </span>
   );

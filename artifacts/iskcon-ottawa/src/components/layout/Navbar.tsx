@@ -90,7 +90,7 @@ export function Navbar() {
       ref={navRef} 
       className={cn(
         "sticky top-0 z-50 w-full bg-background transition-all duration-[600ms]",
-        scrolled ? "border-b border-border shadow-sm" : "border-b border-border/40"
+        scrolled ? "shadow-nav" : "[box-shadow:0_2px_16px_rgba(0,0,0,0.45)]"
       )}
       onMouseLeave={handleMouseLeave}
     >
@@ -109,37 +109,37 @@ export function Navbar() {
 
         {/* Desktop Nav */}
         <nav className="hidden md:flex items-center h-full gap-8">
-          {navLinks.map((link) => (
-            <div 
-              key={link.label}
-              className="h-full flex items-center relative group"
-              onMouseEnter={() => handleMouseEnter(link.label)}
-            >
-              {link.label === "Home" ? (
-                <Link 
+          {navLinks.map((link) => {
+            const active = isActive(link.path) || openSection === link.label;
+            return (
+              <div
+                key={link.label}
+                className="h-full flex items-center relative"
+                onMouseEnter={() => handleMouseEnter(link.label)}
+              >
+                <Link
                   href={link.path}
+                  aria-expanded={link.label !== "Home" ? openSection === link.label : undefined}
+                  aria-controls={link.label !== "Home" ? `mega-menu-${link.label}` : undefined}
+                  onClick={() => setOpenSection(null)}
                   className={cn(
-                    "font-sans font-light text-[13px] tracking-[0.12em] uppercase transition-colors h-full flex items-center border-b px-1 relative",
-                    isActive(link.path) ? "border-primary text-foreground" : "border-transparent text-foreground/80 hover:text-foreground"
+                    "font-sans font-light text-[13px] tracking-[0.12em] uppercase h-full flex items-center px-1 focus-visible:outline-none relative",
+                    "transition-colors duration-[600ms]",
+                    active ? "text-foreground" : "text-foreground/60 hover:text-foreground"
                   )}
                 >
                   {link.label}
+                  {/* Gold underline indicator */}
+                  <span
+                    className={cn(
+                      "absolute bottom-0 left-0 right-0 h-[2px] bg-primary transition-opacity duration-[600ms]",
+                      active ? "opacity-100" : "opacity-0"
+                    )}
+                  />
                 </Link>
-              ) : (
-                <button
-                  aria-expanded={openSection === link.label}
-                  aria-controls={`mega-menu-${link.label}`}
-                  className={cn(
-                    "font-sans font-light text-[13px] tracking-[0.12em] uppercase transition-colors h-full flex items-center border-b px-1 focus-visible:outline-none relative",
-                    isActive(link.path) || openSection === link.label ? "border-primary text-foreground" : "border-transparent text-foreground/80 hover:text-foreground"
-                  )}
-                  onClick={() => setOpenSection(openSection === link.label ? null : link.label)}
-                >
-                  {link.label}
-                </button>
-              )}
-            </div>
-          ))}
+              </div>
+            );
+          })}
         </nav>
 
         {/* Mobile Toggle */}
